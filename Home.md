@@ -1,5 +1,7 @@
 # SkyKing Mod Docs
 
+> 🇬🇧 English · 🇩🇪 [Deutsche Version](Home-DE)
+
 Central documentation for the **SkyKing** Arma Reforger mods.
 
 | Mod | Short | Repo | What it does |
@@ -27,41 +29,6 @@ Central documentation for the **SkyKing** Arma Reforger mods.
 
 ## Conventions used in this wiki
 
-- Every page is **bilingual**: English first, then a `---` separator, then the German version (Deutsch).
+- Every page exists in **two languages**: the English page (this one) and a German twin with the suffix `-DE` (e.g. `SpeedUI` → `SpeedUI-DE`). Each page has a language switch right below its title; the sidebar lists English first, then **Deutsch**.
 - Key names use the **in‑game default binding**. All keys are rebindable under *Settings → Keybindings*.
 - "Server flag" = admin‑controlled, replicated to clients. "Client setting" = per‑player, stored in the player profile.
-
----
-
-# SkyKing Mod Docs
-
-Zentrale Dokumentation der **SkyKing**-Mods für Arma Reforger.
-
-| Mod | Kürzel | Repo | Funktion |
-|-----|--------|------|----------|
-| **SkyMap-X** | SMX | `SkyMap-X` | Tablet-/Armband-Gadget: taktische GPS-Karte, Chat, Kamera-/Tracker-Feeds, Blue-Force-Tracking |
-| **SpeedUI** | SUI | `SpeedUI` | Leichtes HUD für Spieler-/Fahrzeuggeschwindigkeit mit Fortschrittsbalken |
-| **SIDC-Framework** | SIDC | `SIDC-Framework` | APP-6-/MIL-STD-2525D-Markersystem für die Karte: Quick-Marker-Menü, Kanäle, Phase Lines / Linienzeichnen, Speichern/Laden |
-| [**SIDC-SecondMap**](SIDC-SecondMap) *(DLC, in Arbeit)* | SIDC | `SIDC-SecondMap` | Zusätzliche dauerhafte Kartenansicht(en) neben der Vanilla-Karte — Vanilla-Look oder eigenständiger Renderer |
-| **Throw Back Grenade** | TBG | `Throw Back Grenade` (Workbench-addons) | Eine scharfe geworfene Granate aufheben und zurückwerfen, bevor sie hochgeht |
-
-### Begleit-Tools (keine Mods)
-
-| Tool | Wo | Funktion |
-|------|-----|----------|
-| **ATAKmaps** | `D:\Mods\ATAKmaps` (Dev) / `D:\Mods\ATAKmapsClient` (Client) | Externe Web-Karte mit Live-Spielerposition + SIDC-Markern; liest die Dateidaten, die der SIDC-Framework-Mod schreibt |
-| **SIDC – C2 – Command & Control** | `SIDC---C2---Command-Control` (Docker-Stack) | Browserbasiertes Mehrbenutzer-Planungstool: die ATAKmaps-Karte + SIDC-Marker als kollaborativer Sandkasten mit Konten, Plänen, Phasen, Versionen — **keine Spielanbindung** |
-
-## Einstieg
-
-- **Spieler** → [SkyMap-X](SkyMap-X) · [SpeedUI](SpeedUI) · [SIDC-Framework](SIDC-Framework) · [Throw Back Grenade](Throw-Back-Grenade) · [ATAKmaps](ATAKmaps) · [Tastenbelegung](Keybinds)
-- **SkyMap-X im Detail** → [Abläufe](SkyMap-X-Workflows) · [Kamera-Funktionen](SMX-Camera-Functions) · [SecondMap-Bridge](SMX-SecondMap-Bridge) · [Chat-API (für Mods)](SMX-Chat-API) · [Glossar](Glossary)
-- **Planung / Stabsarbeit** → [SIDC – C2 – Command & Control](SIDC-C2-Command-Control)
-- **Server-Admins** → [Server- & Admin-Handbuch](Server-Admin-Guide)
-- **Client-Einstellungen** → [Client-Einstellungen](Client-Settings-Guide)
-
-## Konventionen in diesem Wiki
-
-- Jede Seite ist **zweisprachig**: zuerst Englisch, dann `---`, dann die deutsche Fassung.
-- Tastennamen entsprechen der **Standard-Belegung**. Alle Tasten sind unter *Einstellungen → Tastenbelegung* frei änderbar.
-- „Server-Flag" = vom Admin verwaltet, an Clients repliziert. „Client-Einstellung" = pro Spieler, im Spielerprofil gespeichert.

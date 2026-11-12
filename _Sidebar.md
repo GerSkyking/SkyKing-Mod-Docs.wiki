@@ -1,3 +1,5 @@
+🇬🇧 **English**
+
 ### SkyKing Wiki
 
 **General**
@@ -11,6 +13,7 @@
 - [Overview & Usage](SkyMap-X)
 - [Workflows (step by step)](SkyMap-X-Workflows)
 - [Camera functions (Fnc1/Fnc2, NV)](SMX-Camera-Functions)
+- [Drones (WIP)](SMX-Drones)
 - [SecondMap Bridge (map provider)](SMX-SecondMap-Bridge)
 - [Chat API (for mods)](SMX-Chat-API)
 - [Screen Mirror & Tablet ID (WIP)](SMX-Screen-Mirror)
@@ -37,3 +40,48 @@
   - [ORBAT](SIDC-C2-ORBAT)
   - [Chat & notifications](SIDC-C2-Chat-Notifications)
   - [Admin & install](SIDC-C2-Admin-Install)
+
+---
+
+🇩🇪 **Deutsch**
+
+### SkyKing Wiki (Deutsch)
+
+**Allgemein**
+- [Start](Home-DE)
+- [Tastenbelegung](Keybinds-DE)
+- [Server- & Admin-Handbuch](Server-Admin-Guide-DE)
+- [Client-Einstellungen](Client-Settings-Guide-DE)
+- [Glossar](Glossary-DE)
+
+**SkyMap-X (SMX)**
+- [Überblick & Bedienung](SkyMap-X-DE)
+- [Abläufe (Schritt für Schritt)](SkyMap-X-Workflows-DE)
+- [Kamera-Funktionen (Fnc1/Fnc2, NV)](SMX-Camera-Functions-DE)
+- [Drohnen (in Arbeit)](SMX-Drones-DE)
+- [SecondMap-Bridge (Kartenanbieter)](SMX-SecondMap-Bridge-DE)
+- [Chat-API (für Mods)](SMX-Chat-API-DE)
+- [Bildschirm-Spiegelung & Tablet-ID (in Arbeit)](SMX-Screen-Mirror-DE)
+
+**SpeedUI (SUI)**
+- [Überblick & Bedienung](SpeedUI-DE)
+
+**SIDC-Framework (SIDC)**
+- [Überblick & Bedienung](SIDC-Framework-DE)
+- [Kanalsystem](SIDC-Framework-Channels-DE)
+- [SecondMap (DLC, in Arbeit)](SIDC-SecondMap-DE)
+
+**Throw Back Grenade (TBG)**
+- [Überblick & Bedienung](Throw-Back-Grenade-DE)
+
+**Begleit-Tools**
+- [ATAKmaps](ATAKmaps-DE)
+- [SIDC – C2 – Command & Control](SIDC-C2-Command-Control-DE)
+  - [Erste Schritte](SIDC-C2-Getting-Started-DE)
+  - [Rollen & Sichtbarkeit](SIDC-C2-Roles-Visibility-DE)
+  - [Abläufe (Schritt für Schritt)](SIDC-C2-Workflows-DE)
+  - [Karte & Werkzeuge](SIDC-C2-Map-Tools-DE)
+  - [Projekte (Missionsbau)](SIDC-C2-Projects-DE)
+  - [ORBAT](SIDC-C2-ORBAT-DE)
+  - [Chat & Benachrichtigungen](SIDC-C2-Chat-Notifications-DE)
+  - [Admin & Installation](SIDC-C2-Admin-Install-DE)
