@@ -27,6 +27,8 @@ Load **either the Beta or the Production pair, never both.** The Beta pair needs
 - **Not synced to world displays:** BFT markers (trackers) are not shown on tablet-watching displays or monitors, only SIDC markers; the server does not stream trackers to viewers without an active SMX tablet. See [SIDC-SecondMap §10](SIDC-SecondMap).
 - **Brightness:** the tablet brightness (keybinds / settings slider) is forwarded to the SecondMap (`SMX_MapProvider.SetBrightness` → `SIDC_SecondMap_ViewBase.SetSyncBrightness`) and synced to the world displays that show your tablet (tablet watching, monitors), which dim accordingly. Details: [SIDC-SecondMap §10](SIDC-SecondMap).
 
+- **Screen mirror (WIP):** with the bridge, the GPS mode of a mirrored tablet / coupled monitor shows the real SecondMap instead of the static picture, and coupling an SMX monitor also couples its SIDC display. See [Screen Mirror & Tablet ID](SMX-Screen-Mirror).
+
 ## 3. Tracker symbols (admin / mod maker)
 
 `SIDC-SecondMap-SMX-Bridge` → `Configs/SMX_SIDC_TrackerMarkers.conf`: one entry per faction and tracker kind (`DEVICE`, `SMT`, `UTD`).
@@ -111,6 +113,8 @@ Es wird **entweder das Beta- oder das Produktiv-Paar geladen, nie beide.** Das B
 - **Big/Mini** bei offener Papierkarte schließt die Karte und öffnet danach den gewünschten Modus.
 - **Nicht an Welt-Anzeigen synchronisiert:** BFT-Marker (Tracker) erscheinen auf Tablet-Zuschauen-Displays und Monitoren nicht, nur SIDC-Marker; der Server streamt Tracker nicht an Zuschauer ohne aktives SMX-Tablet. Siehe [SIDC-SecondMap §10](SIDC-SecondMap).
 - **Helligkeit:** Die Tablet-Helligkeit (Keybinds / Settings-Slider) wird an die SecondMap weitergegeben (`SMX_MapProvider.SetBrightness` → `SIDC_SecondMap_ViewBase.SetSyncBrightness`) und an die Welt-Anzeigen synchronisiert, die dein Tablet zeigen (Tablet-Zuschauen, Monitore); diese dimmen entsprechend. Details: [SIDC-SecondMap §10](SIDC-SecondMap).
+
+- **Bildschirm-Spiegelung (WIP):** Mit der Bridge zeigt der GPS-Modus eines gespiegelten Tablets / gekoppelten Monitors die echte SecondMap statt des statischen Bildes, und das Koppeln eines SMX-Monitors koppelt dessen SIDC-Anzeige mit. Siehe [Bildschirm-Spiegelung & Tablet-ID](SMX-Screen-Mirror).
 
 ## 3. Tracker-Symbole (Admin / Mod-Autor)
 

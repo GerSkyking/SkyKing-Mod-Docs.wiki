@@ -10,13 +10,13 @@ Every message is an `SMX_ChatData`:
 
 | Field | Content |
 |---|---|
-| `sender` | Chat ID of the sender tablet: `Device ID [Info]`, e.g. `Alpha 1-1 [SkyKing]` |
+| `sender` | Chat ID of the sender tablet: `T<tablet ID>`, e.g. `T123456789` (set by the server) |
 | `senderName` | Name the sender used (player / device name) |
 | `receiver` | Chat ID of the receiving tablet |
 | `message` | Message text |
 | `timestamp` | `HH:MM:SS` |
 
-> **Chat ID:** a conversation is exactly between two tablets. The ID is `Device ID [Info]` (same text as in the Chat contact list). The plain Device ID is the group name by default and is shared by all group members, so it is not used alone.
+> **Chat ID:** a conversation is exactly between two tablets. The ID is `T<tablet ID>`. The tablet ID is derived by the server from the player's Bohemia account and survives restarts, renames and group changes (see [Screen Mirror & Tablet ID](SMX-Screen-Mirror) §4). Older versions used `Device ID [Info]`; that text is now only the label in the contact list. *(WIP branch `tablet-spiegelung-2026-11`.)*
 
 ## 2. Calls
 
@@ -54,13 +54,13 @@ Jede Nachricht ist ein `SMX_ChatData`:
 
 | Feld | Inhalt |
 |---|---|
-| `sender` | Chat-Kennung des sendenden Tablets: `Geräte-ID [Info]`, z.B. `Alpha 1-1 [SkyKing]` |
+| `sender` | Chat-Kennung des sendenden Tablets: `T<Tablet-ID>`, z.B. `T123456789` (setzt der Server) |
 | `senderName` | Name, den der Absender verwendet hat (Spieler-/Gerätename) |
 | `receiver` | Chat-Kennung des empfangenden Tablets |
 | `message` | Nachrichtentext |
 | `timestamp` | `HH:MM:SS` |
 
-> **Chat-Kennung:** Ein Gespräch läuft immer zwischen genau zwei Tablets. Die Kennung ist `Geräte-ID [Info]` (derselbe Text wie in der Chat-Kontaktliste). Die reine Geräte-ID ist standardmäßig der Gruppenname und für alle Gruppenmitglieder gleich, deshalb wird sie nicht allein verwendet.
+> **Chat-Kennung:** Ein Gespräch läuft immer zwischen genau zwei Tablets. Die Kennung ist `T<Tablet-ID>`. Die Tablet-ID leitet der Server aus dem Bohemia-Konto des Spielers ab; sie übersteht Neustarts, Umbenennen und Gruppenwechsel (siehe [Bildschirm-Spiegelung & Tablet-ID](SMX-Screen-Mirror) §4). Ältere Versionen nutzten `Geräte-ID [Info]`; dieser Text ist jetzt nur noch die Beschriftung in der Kontaktliste. *(WIP-Branch `tablet-spiegelung-2026-11`.)*
 
 ## 2. Aufrufe
 

@@ -4,7 +4,7 @@ Per‑player settings for the SkyKing mods, stored in your **player profile** an
 
 ## SkyMap-X
 
-Two surfaces, both per‑player, both saved to `$profile:SMX_settings_{playerID}.bin` (binary, mission‑persistent). Full detail: [SkyMap-X §4](SkyMap-X).
+Two surfaces, both per‑player, both saved to `$profile:SMX_settings.bin` (binary, mission‑persistent). Full detail: [SkyMap-X §4](SkyMap-X).
 
 **A. Tablet Settings mode** (`Ctrl+3` on the tablet, press **Save**):
 
@@ -76,7 +76,7 @@ Pro-Spieler-Einstellungen der SkyKing-Mods, im **Spielerprofil** gespeichert und
 
 ## SkyMap-X
 
-Zwei Stellen, beide pro Spieler, beide in `$profile:SMX_settings_{playerID}.bin` gespeichert (binär, missionspersistent). Details: [SkyMap-X §4](SkyMap-X).
+Zwei Stellen, beide pro Spieler, beide in `$profile:SMX_settings.bin` gespeichert (binär, missionspersistent). Details: [SkyMap-X §4](SkyMap-X).
 
 **A. Tablet-Settings-Modus** (`Strg+3` am Tablet, **Save** drücken):
 

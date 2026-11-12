@@ -2,7 +2,7 @@
 
 > Source: `SkyMap-X-DEV` · Project ID `SkyMapX` (GUID `6718FE4BBDA71C7C`) · ships to the Workshop as **SkyMap-X**.
 > Verified against `Scripts/Game/Components/SMX_MainComponentX.c`, `Scripts/Game/UserAction/*.c`, `Configs/System/keyBindingMenu.conf`, `Configs/System/chimeraInputCommon.conf` (state: 2026‑08).
-> See also: [Workflows (step by step)](SkyMap-X-Workflows) · [Camera functions](SMX-Camera-Functions) · [SecondMap Bridge](SMX-SecondMap-Bridge) · [Chat API](SMX-Chat-API)
+> See also: [Workflows (step by step)](SkyMap-X-Workflows) · [Camera functions](SMX-Camera-Functions) · [SecondMap Bridge](SMX-SecondMap-Bridge) · [Chat API](SMX-Chat-API) · [Screen Mirror & Tablet ID](SMX-Screen-Mirror)
 
 ## 1. What it is
 
@@ -11,7 +11,7 @@ SkyMap-X is a **tablet / wrist‑watch gadget** for Arma Reforger. The tablet ha
 | Mode | Key | Purpose |
 |------|-----|---------|
 | **GPS** | `Ctrl+1` | Tactical map: own position, bearing, MGRS grid, zoom/pan, markers of other visible devices (BFT). Can lock‑on to follow the player or be panned freely. |
-| **Chat** | `Ctrl+2` | Text messaging over configurable channels (see [Client Settings](Client-Settings-Guide)); each chat is between exactly two tablets. Other mods can read it via the [Chat API](SMX-Chat-API). |
+| **Chat** | `Ctrl+2` | Text messaging over configurable channels (see [Client Settings](Client-Settings-Guide)); each chat is between exactly two tablets and survives server restarts (fixed tablet ID); messages to a switched-off tablet are delivered when it is switched on. Other mods can read it via the [Chat API](SMX-Chat-API). |
 | **Settings** | `Ctrl+3` | Device ID / info, communication channels, zoom & brightness presets. |
 | **Feeds** | `Ctrl+4` | Live image from camera devices (body‑cams, UGL‑cams, CCTV, trackers) with its own pan/zoom/brightness/lock. |
 
@@ -108,7 +108,7 @@ See the full table on the [Keybinds](Keybinds) page (category **SkyMap-X** in *S
 
 ## 4. Client settings
 
-There are **two** places to configure SkyMap-X — both per‑player, both saved to `$profile:SMX_settings_{playerID}.bin`:
+There are **two** places to configure SkyMap-X — both per‑player, both saved to `$profile:SMX_settings.bin`:
 
 - **A. The tablet's Settings mode** (`Ctrl+3` on the tablet) — communication channels, device ID/info, zoom, brightness. Saved with the **Save** button.
 - **B. The game's Settings menu → "SkyMap-X" tab** (`SMX_UISettingsSubMenu`) — behaviour and appearance options. Saved automatically on each change.
@@ -178,7 +178,7 @@ The tablet map is replaceable through a map provider (`SMX_MapProviderFactory`);
 
 > Quelle: `SkyMap-X-DEV` · Projekt-ID `SkyMapX` (GUID `6718FE4BBDA71C7C`) · erscheint im Workshop als **SkyMap-X**.
 > Verifiziert gegen `Scripts/Game/Components/SMX_MainComponentX.c`, `Scripts/Game/UserAction/*.c`, `Configs/System/keyBindingMenu.conf`, `Configs/System/chimeraInputCommon.conf` (Stand: 2026‑08).
-> Siehe auch: [Abläufe (Schritt für Schritt)](SkyMap-X-Workflows) · [Kamera-Funktionen](SMX-Camera-Functions) · [SecondMap-Bridge](SMX-SecondMap-Bridge) · [Chat-API](SMX-Chat-API)
+> Siehe auch: [Abläufe (Schritt für Schritt)](SkyMap-X-Workflows) · [Kamera-Funktionen](SMX-Camera-Functions) · [SecondMap-Bridge](SMX-SecondMap-Bridge) · [Chat-API](SMX-Chat-API) · [Bildschirm-Spiegelung & Tablet-ID](SMX-Screen-Mirror)
 
 ## 1. Kurzbeschreibung
 
@@ -187,7 +187,7 @@ SkyMap-X ist ein **Tablet-/Armbanduhr-Gadget** für Arma Reforger. Das Tablet ha
 | Modus | Taste | Zweck |
 |-------|-------|-------|
 | **GPS** | `Strg+1` | Taktische Karte: eigene Position, Peilrichtung, MGRS-Gitter, Zoom/Pan, Marker anderer sichtbarer Geräte (BFT). Lock-On folgt automatisch der Spielerposition oder freies Verschieben. |
-| **Chat** | `Strg+2` | Nachrichtenaustausch über konfigurierbare Kanäle (siehe [Client-Einstellungen](Client-Settings-Guide)); jeder Chat läuft zwischen genau zwei Tablets. Andere Mods können ihn über die [Chat-API](SMX-Chat-API) auslesen. |
+| **Chat** | `Strg+2` | Nachrichtenaustausch über konfigurierbare Kanäle (siehe [Client-Einstellungen](Client-Settings-Guide)); jeder Chat läuft zwischen genau zwei Tablets und übersteht Server-Neustarts (feste Tablet-ID); Nachrichten an ein ausgeschaltetes Tablet werden beim Einschalten zugestellt. Andere Mods können ihn über die [Chat-API](SMX-Chat-API) auslesen. |
 | **Settings** | `Strg+3` | Geräte-ID/-Info, Kommunikationskanäle, Zoom- und Helligkeits-Voreinstellung. |
 | **Feeds** | `Strg+4` | Live-Bild von Kamera-Geräten (Body-Cams, UGL-Cams, CCTV, Tracker) mit eigenem Pan/Zoom/Helligkeit/Lock. |
 
@@ -284,7 +284,7 @@ Vollständige Tabelle auf der Seite [Tastenbelegung](Keybinds) (Kategorie **SkyM
 
 ## 4. Client-Einstellungen
 
-Es gibt **zwei** Stellen zum Konfigurieren von SkyMap-X — beide pro Spieler, beide in `$profile:SMX_settings_{playerID}.bin` gespeichert:
+Es gibt **zwei** Stellen zum Konfigurieren von SkyMap-X — beide pro Spieler, beide in `$profile:SMX_settings.bin` gespeichert:
 
 - **A. Der Settings-Modus des Tabletts** (`Strg+3` am Tablet) — Kommunikationskanäle, Geräte-ID/-Info, Zoom, Helligkeit. Speichern über den **Save**-Button.
 - **B. Das normale Spiel-Einstellungsmenü → Reiter „SkyMap-X"** (`SMX_UISettingsSubMenu`) — Verhaltens- und Darstellungsoptionen. Speichert automatisch bei jeder Änderung.

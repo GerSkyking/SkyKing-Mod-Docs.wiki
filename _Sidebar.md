@@ -13,6 +13,7 @@
 - [Camera functions (Fnc1/Fnc2, NV)](SMX-Camera-Functions)
 - [SecondMap Bridge (map provider)](SMX-SecondMap-Bridge)
 - [Chat API (for mods)](SMX-Chat-API)
+- [Screen Mirror & Tablet ID (WIP)](SMX-Screen-Mirror)
 
 **SpeedUI (SUI)**
 - [Overview & Usage](SpeedUI)

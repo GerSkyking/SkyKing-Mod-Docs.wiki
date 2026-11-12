@@ -50,7 +50,7 @@ BFT (Blue Force Tracking) shows tracker devices (tablets, UTD, SMT) as markers o
 
 - The SMX gadget (`SMX_MainComponentX`) is on the tablet / K23 prefabs shipped with the mod.
 - Camera / tracker items (`SMX_ItemDeviceComponent`, roles Cam / Tracker / HeadCam) are configured per‑item via prefab attributes — not through the server config file. The item itself can only be placed/attached in a mission via **Zeus** or the **World/Mission Editor**, same as any other item.
-- Per‑player settings live in `$profile:SMX_settings_{playerID}.bin` (mission‑persistent) — see the [Client Settings Guide](Client-Settings-Guide).
+- Per‑player settings live in `$profile:SMX_settings.bin` (mission‑persistent) — see the [Client Settings Guide](Client-Settings-Guide).
 
 ### Known server‑relevant issue
 
@@ -174,7 +174,7 @@ BFT (Blue Force Tracking) zeigt Tracker-Geräte (Tablets, UTD, SMT) als Marker a
 
 - Das SMX-Gadget (`SMX_MainComponentX`) sitzt auf den mitgelieferten Tablet-/K23-Prefabs.
 - Kamera-/Tracker-Items (`SMX_ItemDeviceComponent`, Rollen Cam / Tracker / HeadCam) werden pro Item über Prefab-Attribute konfiguriert — nicht über die Server-Config-Datei. Platziert/angebracht werden kann das Item in einer Mission nur über **Zeus** oder den **World-/Mission-Editor**, wie jedes andere Item auch.
-- Spieler-Settings liegen in `$profile:SMX_settings_{playerID}.bin` (missionspersistent) — siehe das [Client-Einstellungen-Handbuch](Client-Settings-Guide).
+- Spieler-Settings liegen in `$profile:SMX_settings.bin` (missionspersistent) — siehe das [Client-Einstellungen-Handbuch](Client-Settings-Guide).
 
 ### Bekanntes serverrelevantes Problem
 
