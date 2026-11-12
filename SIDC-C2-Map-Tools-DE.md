@@ -13,9 +13,10 @@ Die Zeichenwerkzeuge erscheinen nur mit Bearbeitungsrecht; *Karte*, *Layer*, *OR
 | **Karte bewegen** | `W` | schieben/zoomen/drehen; Marker anklicken = bearbeiten; mittlere Maustaste auf einem Marker zieht ihn; Linien/Messlinien auswählen; Rechtsklick = Menü mit den anderen Werkzeugen an dieser Stelle (Rechts-Ziehen dreht) |
 | **Zeigen** | `A` | dein Cursor erscheint bei allen (Spielerfarbe, gelber Ring), Karte fixiert; rechte Maustaste zieht einen Pfeil. Auch für Betrachter |
 | **Linie zeichnen** | `D` | gerade Segmente; Doppelklick / grüner Haken = fertig, Rechtsklick / Esc = verwerfen; Klick auf den grünen Startpunkt (ab 3 Punkten) schließt zur **benannten Fläche**; Farbe, Stärke, Phase, *Weitere Phasen*, Layer im Menü |
+| **Punkt** | `P` | setzt mit jedem Klick einen einfachen Punkt (Werkzeug bleibt aktiv): Farbe aus der Linien-Palette oder beliebig über das gestrichelte Farbfeld, Größe klein/mittel/groß, optionaler Text neben dem Punkt, Phase, *Weitere Phasen*, Layer in einem beweg-/anheftbaren Menü wie bei der Linie; Punkt anklicken (Karte bewegen) → ziehen verschiebt, Zahnrad = Farbe/Größe/Text/Phase/Layer, Papierkorb löscht; Rückgängig/Wiederholen, Radierer und Suche (über den Text) wie bei Linien |
 | **Marker verschieben** | `M` | Marker mit der linken Taste ziehen (v. a. Touch; Knopf erscheint am Handy) |
 | **Lineal** | `F` | beliebig viele Punkte, Teil- und Gesamtstrecke (mit 3D-Höhe); Doppelklick / grüner Haken = fertig, Rechtsklick / Esc = verwerfen; Messlinien bleiben stehen, mit Phase/Layer-Menü |
-| **Radierer** | `S` | löscht Marker, Linien und Messlinien im Kreis (Größe einstellbar, Panel verschieb-/fixierbar) |
+| **Radierer** | `S` | löscht Marker, Linien, Punkte und Messlinien im Kreis (Größe einstellbar, Panel verschieb-/fixierbar) |
 | **Textfeld** | `T` | Markdown-Notiz auf der Karte (einklappbar, feste Größe oder mit der Karte skalierend, an den Rändern größenverstellbar) |
 | **Marker setzen** | `Leertaste` | erst Position klicken, *dann* öffnet der Wizard; Abbrechen lässt den Modus aktiv |
 | **Ort markieren** | – | Missionsbau, nur Projekt-Pläne: setzt einen **Stern**, dann *Was ist hier?* — siehe [Abläufe](SIDC-C2-Workflows-DE) |
@@ -136,7 +137,7 @@ ViewCube unten rechts: *Draufsicht* / N / S / O / W / Ecken, Ziehen = drehen/nei
 
 ## 9. Im Plan suchen
 
-Lupe, `Strg+F` oder `/`. Durchsucht Marker (Beschriftung, Zusatztext, Symbolname), Notizen und Stern-Pins (inkl. verknüpfter Orte/Titel), benannte Linien/Flächen, Kartenbilder (Name, Datei, Notiz), Kartenorte und Phasen — Groß/klein egal, umlaut-tolerant, Textanfang vor Wortanfang vor Teiltreffer. Trefferliste mit Typ-Symbol, Name und Phase/Layer; Pfeiltasten / Enter / Klick fliegen hin und heben ~3 s hervor; wechselt bei Bedarf die Phase bzw. blendet einen Layer ein. Nur was deine aktuelle Ansicht zeigen darf. Schritt für Schritt: [Abläufe → Suche](SIDC-C2-Workflows-DE).
+Lupe, `Strg+F` oder `/`. Durchsucht Marker (Beschriftung, Zusatztext, Symbolname), Notizen und Stern-Pins (inkl. verknüpfter Orte/Titel), benannte Linien/Flächen, Punkte (Text), Kartenbilder (Name, Datei, Notiz), Kartenorte und Phasen — Groß/klein egal, umlaut-tolerant, Textanfang vor Wortanfang vor Teiltreffer. Trefferliste mit Typ-Symbol, Name und Phase/Layer; Pfeiltasten / Enter / Klick fliegen hin und heben ~3 s hervor; wechselt bei Bedarf die Phase bzw. blendet einen Layer ein. Nur was deine aktuelle Ansicht zeigen darf. Schritt für Schritt: [Abläufe → Suche](SIDC-C2-Workflows-DE).
 
 ## 10. Einstellungen (Zahnrad)
 

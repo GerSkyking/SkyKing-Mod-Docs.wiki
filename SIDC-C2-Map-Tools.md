@@ -13,9 +13,10 @@ The drawing tools appear only with edit rights; *Map*, *Layers*, *ORBAT in plan*
 | **Pan the map** | `W` | pan/zoom/rotate; click a marker = edit; middle mouse button on a marker drags it; select lines/measure lines; right‑click = menu with the other tools at that spot (right‑drag rotates) |
 | **Point** | `A` | your cursor appears for everyone (player colour, yellow ring), map is locked; right mouse button draws an arrow. Also for viewers |
 | **Draw line** | `D` | straight segments; double‑click / green tick = done, right‑click / Esc = discard; clicking the green start point (from 3 points) closes it to a **named area**; colour, width, phase, *More phases*, layer in the menu |
+| **Dot** | `P` | places a simple dot with every click (tool stays active): colour from the line palette or any colour via the dashed swatch, size small/medium/large, optional text next to the dot, phase, *More phases*, layer in a movable/pinnable menu like the line menu; click a dot (pan) → drag to move, gear = colour/size/text/phase/layer, trash deletes; undo/redo, eraser and search (by text) work like for lines |
 | **Move marker** | `M` | drag markers with the left button (mainly touch; the button shows on mobile) |
 | **Ruler** | `F` | any number of points, segment + total length (with 3D height); double‑click / green tick = done, right‑click / Esc = discard; measure lines stay, with phase/layer menu |
-| **Eraser** | `S` | deletes markers, lines and measure lines inside a circle (size adjustable, panel movable/pinnable) |
+| **Eraser** | `S` | deletes markers, lines, dots and measure lines inside a circle (size adjustable, panel movable/pinnable) |
 | **Text box** | `T` | Markdown note on the map (collapsible, fixed size or scaling with the map, resize at the edges) |
 | **Place marker** | `Space` | click the position first, *then* the wizard opens; cancelling keeps the mode |
 | **Mark a spot** | – | mission builders, project plans only: drops a **star**, then asks *What is here?* — see [Workflows](SIDC-C2-Workflows) |
@@ -136,7 +137,7 @@ ViewCube bottom right: *Top view* / N / S / E / W / corners, drag = rotate/tilt,
 
 ## 9. Search the plan
 
-Magnifier, `Ctrl+F` or `/`. Searches markers (label, extra text, symbol name), notes and star pins (incl. linked places/titles), named lines/areas, map images (name, file, note), map places and phases — case‑insensitive, umlaut‑tolerant, text start before word start before partial match. Result list with type icon, name and phase/layer; arrow keys / Enter / click fly there and highlight ~3 s; switches phase or shows a hidden layer if needed. Only what your current view may show. Step by step: [Workflows → search](SIDC-C2-Workflows).
+Magnifier, `Ctrl+F` or `/`. Searches markers (label, extra text, symbol name), notes and star pins (incl. linked places/titles), named lines/areas, dots (text), map images (name, file, note), map places and phases — case‑insensitive, umlaut‑tolerant, text start before word start before partial match. Result list with type icon, name and phase/layer; arrow keys / Enter / click fly there and highlight ~3 s; switches phase or shows a hidden layer if needed. Only what your current view may show. Step by step: [Workflows → search](SIDC-C2-Workflows).
 
 ## 10. Settings (gear)
 
