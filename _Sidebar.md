@@ -40,6 +40,7 @@
   - [ORBAT](SIDC-C2-ORBAT)
   - [Chat & notifications](SIDC-C2-Chat-Notifications)
   - [Admin & install](SIDC-C2-Admin-Install)
+  - [API access](SIDC-C2-API)
 
 ---
 
@@ -85,3 +86,4 @@
   - [ORBAT](SIDC-C2-ORBAT-DE)
   - [Chat & Benachrichtigungen](SIDC-C2-Chat-Notifications-DE)
   - [Admin & Installation](SIDC-C2-Admin-Install-DE)
+  - [API-Zugänge](SIDC-C2-API-DE)

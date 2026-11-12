@@ -63,6 +63,7 @@ Die Gruppen setzt der Admin (Häkchen **Missionsbau** / **Zeus** an Nutzer oder 
 | [ORBAT](SIDC-C2-ORBAT-DE) | Kräfte-Bibliothek, Stärke & Verluste, Feindkräfte für Spieler freigeben, Briefing-Seite |
 | [Chat & Benachrichtigungen](SIDC-C2-Chat-Notifications-DE) | Chat, System-Feed, Discord-DM / ntfy / Matrix / Web-Push / E-Mail, Discord-Brücke |
 | [Admin & Installation](SIDC-C2-Admin-Install-DE) | Docker-Deploy, `.env`, Kartenpakete, Katalogdateien, Kartenserver / API-Tokens, Admin-Bereich, Architektur |
+| [API-Zugänge](SIDC-C2-API-DE) | Client-API & Tokens, REST/WebSocket, öffentliche Links, Brücke, Sicherheit |
 
 ## 5. Verwandtes
 

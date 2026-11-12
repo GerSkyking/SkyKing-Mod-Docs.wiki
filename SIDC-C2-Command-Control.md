@@ -62,6 +62,7 @@ The admin sets the groups (checkboxes **Mission builder** / **Zeus** on a user o
 | [ORBAT](SIDC-C2-ORBAT) | force library, strength & losses, releasing enemy forces to players, briefing page |
 | [Chat & notifications](SIDC-C2-Chat-Notifications) | chat, System feed, Discord DM / ntfy / Matrix / Web push / e‑mail, Discord bridge |
 | [Admin & install](SIDC-C2-Admin-Install) | Docker deploy, `.env`, map packages, catalog files, map server / API tokens, admin area, architecture |
+| [API access](SIDC-C2-API) | client API & tokens, REST/WebSocket, public links, bridge, security |
 
 ## 5. Related
 
