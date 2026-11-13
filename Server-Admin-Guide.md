@@ -28,6 +28,7 @@ How to run and configure the SkyKing mods on a dedicated server.
 | `bftShowPlayerName` | `false` | BFT marker shows the real player name |
 | `bftShowAllSquadLeaderMarkers` | `false` | Keep the vanilla squad‑leader map markers visible on the SMX map too, instead of suppressing them when a matching SMX tracker marker exists |
 | `bftShowMarkersOnMap` | `true` | Show SMX BFT tracker markers on the normal map (paper map `M` / full‑screen map). `false` hides them there; the SMX map on the tablet is unaffected |
+| `bftShowZeus` | `true` | Zeus (full editor open) sees all BFT tracker markers, on the Zeus map and the normal map, without needing a tablet / faction / sub-channel match |
 | `lockDeviceID` | `false` | Players cannot change their Device ID (field greyed out in the tablet's Settings mode) |
 | `lockDeviceInfo` | `false` | Players cannot change their Device info (field greyed out in the tablet's Settings mode) |
 | `autoReinitDeviceInfo` | `false` | Server forces the default Device info: the player name |
@@ -39,6 +40,7 @@ BFT (Blue Force Tracking) shows tracker devices (tablets, UTD, SMT) as markers o
 
 - **Marker name** (`bftShowDeviceID`, `bftShowDeviceInfo`, `bftShowPlayerName`): decide what the label of a BFT marker is built from. They can be combined; with all three off the marker has no name. The name is supplied by the owner's tablet (the server remembers the last name pushed by the client), so it is cosmetic and not validated.
 - **`bftShowMarkersOnMap`** (`true` = default): master switch for BFT tracker markers on the **normal map** (paper map `M` / full-screen map). `false` hides all SMX tracker markers there. The SMX map on the tablet (Hand / Mini / Big) is not affected, and vanilla squad-leader markers stay visible on the normal map either way.
+- **`bftShowZeus`** (`true` = default): a Zeus / Game Master with the **full** editor open sees all BFT tracker markers — including on the Zeus map — with no tablet, faction or sub-channel check. `false` makes Zeus subject to the same visibility rules as everyone else. Limited editors do not count.
 - **`bftShowAllSquadLeaderMarkers`** (`false` = default): controls the vanilla squad-leader markers for players who have an active tablet. With `false`, a squad-leader marker is hidden as soon as someone in that group already has an SMX tracker marker, so the leader is not shown twice (on the SMX map by widget culling, and the server also stops streaming the marker to that player). With `true`, the vanilla squad-leader markers stay visible in addition to the SMX markers.
 
 

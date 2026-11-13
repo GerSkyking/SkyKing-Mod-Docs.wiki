@@ -28,6 +28,7 @@ Wie die SkyKing-Mods auf einem dedizierten Server betrieben und konfiguriert wer
 | `bftShowPlayerName` | `false` | BFT-Marker zeigt den echten Spielernamen |
 | `bftShowAllSquadLeaderMarkers` | `false` | Vanilla-Squad-Leader-Marker bleiben zusätzlich auf der SMX-Karte sichtbar, statt unterdrückt zu werden wenn ein passender SMX-Tracker-Marker existiert |
 | `bftShowMarkersOnMap` | `true` | SMX-BFT-Tracker-Marker auf der normalen Karte (Papierkarte `M` / Vollbildkarte) anzeigen. `false` blendet sie dort aus; die SMX-Karte am Tablet ist nicht betroffen |
+| `bftShowZeus` | `true` | Zeus (voller Editor offen) sieht alle BFT-Tracker-Marker, auf der Zeus-Karte und der normalen Karte, ohne Tablet-/Fraktions-/Subkanal-Prüfung |
 | `lockDeviceID` | `false` | Spieler können ihre Geräte-ID nicht ändern (Feld im Settings-Modus des Tabletts ausgegraut) |
 | `lockDeviceInfo` | `false` | Spieler können ihre Geräte-Info nicht ändern (Feld im Settings-Modus des Tabletts ausgegraut) |
 | `autoReinitDeviceInfo` | `false` | Server erzwingt die Standard-Geräte-Info: den Spielernamen |
@@ -39,6 +40,7 @@ BFT (Blue Force Tracking) zeigt Tracker-Geräte (Tablets, UTD, SMT) als Marker a
 
 - **Marker-Name** (`bftShowDeviceID`, `bftShowDeviceInfo`, `bftShowPlayerName`): bestimmen, woraus die Beschriftung eines BFT-Markers zusammengesetzt wird. Sie sind kombinierbar; sind alle drei aus, hat der Marker keinen Namen. Der Name kommt vom Tablet des Besitzers (der Server merkt sich den zuletzt vom Client gesendeten Namen), ist also kosmetisch und nicht validiert.
 - **`bftShowMarkersOnMap`** (`true` = Standard): Hauptschalter für BFT-Tracker-Marker auf der **normalen Karte** (Papierkarte `M` / Vollbildkarte). `false` blendet dort alle SMX-Tracker-Marker aus. Die SMX-Karte am Tablet (Hand / Mini / Big) ist nicht betroffen.
+- **`bftShowZeus`** (`true` = Standard): Ein Zeus / Game Master mit **vollem** Editor sieht alle BFT-Tracker-Marker — auch auf der Zeus-Karte — ohne Tablet-, Fraktions- oder Subkanal-Prüfung. Bei `false` gelten für Zeus dieselben Sichtbarkeitsregeln wie für alle anderen. Eingeschränkte Editoren zählen nicht.
 - **`bftShowAllSquadLeaderMarkers`** (`false` = Standard): steuert die vanilla Squad-Leader-Marker für Spieler mit aktivem Tablet. Bei `false` wird ein Squad-Leader-Marker ausgeblendet, sobald jemand aus dieser Gruppe schon einen SMX-Tracker-Marker hat — der Leader wird so nicht doppelt gezeigt (auf der SMX-Karte per Widget-Culling, zusätzlich streamt der Server den Marker nicht mehr an diesen Spieler). Bei `true` bleiben die vanilla Squad-Leader-Marker zusätzlich zu den SMX-Markern sichtbar.
 
 
