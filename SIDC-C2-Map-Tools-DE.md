@@ -27,6 +27,16 @@ Die Zeichenwerkzeuge erscheinen nur mit Bearbeitungsrecht; *Karte*, *Layer*, *OR
 
 Die mittlere Maustaste schiebt in allen anderen Werkzeugen die Karte. Panels lassen sich verschieben und anheften.
 
+Seit Version 1.1 dazugekommen:
+
+- **Linien und Flächen:** Zwischenpunkte einfügen, Füllmuster (schräg, senkrecht, waagerecht, gekreuzt, voll) und Füllstärke, Farbe aus der Palette oder frei wählbar, auch beim nachträglichen Bearbeiten.
+- **Lineal:** Messlinien werden gespeichert und für alle synchronisiert, mit Phase, weiteren Phasen und Layer. Undo, Radierer und Stützpunkte funktionieren wie bei Zeichenlinien.
+- **Marker drehen:** mit gedrückter rechter Maustaste am Marker ziehen.
+- **Bereich um einen Marker:** Linie oder Fläche mit eigener Farbe, eigenem Muster und eigener Stärke; Einstellungen über das Zahnrad. Die öffentliche Ansicht zeigt diese Bereiche mit.
+- **Marker-Wizard:** merkt sich die letzten Einstellungen, Volltextsuche für Modifikatoren.
+- **Phase kopieren:** Knopf neben *+ Phase* kopiert eine Phase in einen anderen Plan oder eine andere Phase; die ORBAT-Verknüpfung bleibt erhalten.
+- **Karten-Beschriftungen** bleiben unter Flächen halb sichtbar; der Zeitstrahl nutzt die volle Breite.
+
 ### Weitere Tasten
 
 | Taste | Aktion |

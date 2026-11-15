@@ -10,14 +10,21 @@ Alle Rechte prüft **der Server bei jeder Aktion** (REST und WebSocket); verborg
 
 | Ebene | Wo gesetzt | Was sie steuert |
 |---|---|---|
-| **Globale Rolle** `admin` / `user` | Admin-Bereich → *Benutzer & Gruppen* | Admin hat Vollzugriff und den Admin-Bereich; unbekannte OIDC-Nutzer werden `user` |
+| **Globale Rolle** `admin` / `user` | Admin-Bereich → *Benutzer & Gruppen* | Admin ist **reine Verwaltung**: Nutzer anlegen/deaktivieren, Log, Admin-Bereich, normale (nicht projektbezogene) Pläne. Kein automatisches Missionsbau/Zeus, kein Zugriff auf Projekte ohne Mitgliedschaft; unbekannte OIDC-Nutzer werden `user` |
 | **darf Pläne erstellen** | Häkchen an Nutzer oder Gruppe | Pläne und Plan-Ordner anlegen, Pläne klonen |
-| **Missionsbau** / **Zeus** | Häkchen an Nutzer oder Gruppe | die Gruppe (siehe 2). Ohne Häkchen ist man Spieler. Admin zählt als Missionsbau |
+| **Missionsbau** / **Zeus** | Häkchen an Nutzer oder Gruppe | die Gruppe (siehe 2). Ohne Häkchen ist man Spieler. Admin zählt **nicht** als Missionsbau |
+| **Techniker** | Häkchen an Nutzer oder Gruppe | Speicher und Einstellungen (Kataloge, Rechtstexte, Neustart), Nutzer und Rechte nur lesen, Gruppen ohne Rechte anlegen. Schließt *Karten verwalten* **nicht** ein |
+| **Karten verwalten** | Häkchen an Nutzer oder Gruppe | Karten und Kartenquellen importieren, aktualisieren, löschen, ohne Admin zu sein |
 | **Plan-ACL** | pro Plan → *Zugriff / Freigaben* | wer einen Plan öffnen / bearbeiten darf (siehe 3) |
 | **Projekt-Mitgliedschaft** | pro Projekt → *Mitglieder* | Dateien, Aufgaben, Whiteboard, Feedback eines Projekts (siehe 4) — **nicht** der Plan-Zugriff |
 | **ORBAT-ACL** | pro ORBAT → *ORBAT-Freigaben* | wer einen ORBAT lesen/bearbeiten und dessen Marker setzen/verschieben darf (siehe [ORBAT](SIDC-C2-ORBAT-DE)) |
 
 Rechte einer **Gruppe** erben alle Mitglieder. `DEFAULT_USER_GROUP` in der `.env` ordnet neue Nutzer automatisch einer Gruppe zu.
+
+- **Systemgruppe `public`:** Jeder Nutzer gehört implizit dazu. Sie hat keine Rechte und lässt sich nicht umbenennen oder löschen; damit gibt man z. B. einen Plan für alle frei.
+- **Missionsbau im Projekt:** Häkchen am Projektmitglied. Es gilt nur in diesem Projekt und seinen Plänen; vergeben kann es nur ein globaler Missionsbauer.
+- **Wer Rechte vergibt:** nur ein **lokaler Admin** (Konto ohne OIDC-Identität). Gruppenrechte setzt nur, wer selbst Mitglied der Gruppe ist. Das Start-Admin-Konto ist geschützt: nicht löschbar, Rechte und Passwort nur über die Server-Konfiguration.
+- **Rechte aus OIDC-Gruppen (ab 1.5.0, optional):** Mit `OIDC_ADMIN_GROUPS`, `OIDC_MISSION_BUILDER_GROUPS`, `OIDC_ZEUS_GROUPS`, `OIDC_CREATE_PLANS_GROUPS`, `OIDC_TECHNICIAN_GROUPS` und `OIDC_MANAGE_MAPS_GROUPS` kommt je ein Recht aus den Gruppen des Identity-Providers. Jeder Login setzt es genau nach den Gruppen, der Admin-Bereich zeigt es bei OIDC-Konten gesperrt. Jede Gruppe gibt nur ihr eigenes Recht. Details: [Admin & Installation](SIDC-C2-Admin-Install-DE).
 
 ## 2. Die drei Gruppen
 

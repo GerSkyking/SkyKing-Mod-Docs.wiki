@@ -27,6 +27,16 @@ The drawing tools appear only with edit rights; *Map*, *Layers*, *ORBAT in plan*
 
 The middle mouse button pans the map in every other tool. Panels can be moved and pinned.
 
+Added since version 1.1:
+
+- **Lines and areas:** insert intermediate points, fill pattern (diagonal, vertical, horizontal, crossed, solid) and fill strength, colour from the palette or freely chosen, also when editing later.
+- **Ruler:** measuring lines are saved and synchronised for everyone, with phase, additional phases and layer. Undo, eraser and vertex editing work as for drawn lines.
+- **Rotate markers:** drag on the marker with the right mouse button held down.
+- **Area around a marker:** a line or area with its own colour, pattern and strength; settings via the gear icon. The public view shows these areas too.
+- **Marker wizard:** remembers the last settings, full-text search for modifiers.
+- **Copy phase:** the button next to *+ Phase* copies a phase into another plan or another phase; the ORBAT link is kept.
+- **Map labels** stay half visible under areas; the timeline uses the full width.
+
 ### Other keys
 
 | Key | Action |

@@ -29,9 +29,12 @@ The **Docker Compose stack** has the services `db`, `backup` (rotating `pg_dump`
 
 ```bash
 cp deploy/.env.example .env
-# edit .env: passwords, SECRET_KEY (or leave empty -> auto), FORWARDED_ALLOW_IPS, MAP_IMPORT_MAX_MB
+cp docker-compose.example.yml docker-compose.yml
+# edit .env: passwords, SECRET_KEY (or leave empty -> auto), FORWARDED_ALLOW_IPS, MAP_IMPORT_MAX_MB, SIDC_IMAGE_TAG
 docker compose up -d
 ```
+
+Since 1.1.0 nothing is built locally: the stack pulls the published image `ghcr.io/gerskyking/sidc---c2---command-control` with the tag from `SIDC_IMAGE_TAG`. Your own `docker-compose.yml` is a local copy of the template.
 
 Then, in your reverse proxy, add a proxy host pointing at `http://<docker-host>:8080` and
 **enable WebSocket support**. First login uses `BOOTSTRAP_ADMIN_USER` / `BOOTSTRAP_ADMIN_PASSWORD`
@@ -40,13 +43,23 @@ from `.env` (idempotently created on every start; placeholder passwords are reje
 Update an existing deployment (migrations run on start):
 
 ```bash
-cd /opt/sidc-c2 && git pull && docker compose up -d --build
+# set SIDC_IMAGE_TAG in .env to the new version, e.g. 1.5.0
+docker compose pull && docker compose up -d
+```
+
+`SIDC_IMAGE_TAG` can be a fixed version (`1.5.0`, recommended), a series (`1.5` = patch releases only) or `latest`. Check the backup before updating. Rollback: set the old tag and repeat the command.
+
+Reset the password of a local account (account, data and rights stay; sessions and API tokens are revoked):
+
+```bash
+docker compose exec backend python -m app.cli reset-password admin
 ```
 
 ### `.env` settings
 
 | Var | Meaning |
 |-----|---------|
+| `SIDC_IMAGE_TAG` | version of the backend image (`1.5.0`, `1.5` or `latest`) |
 | `HTTP_PORT` | container port (default `8080`) |
 | `FORWARDED_ALLOW_IPS` | IP(s) of the proxy that `X-Forwarded-*` is trusted from |
 | `COOKIE_SECURE` | `auto` / `true` / `false` — Secure flag of the session cookie (production behind TLS: `true`) |
@@ -65,6 +78,13 @@ cd /opt/sidc-c2 && git pull && docker compose up -d --build
 | `ROAD_COLOR_MAIN` / `_SECONDARY` / `_PATH` | default road colours (users can override them per browser) |
 | `AUDIT_LOG_RETENTION_DAYS` | audit entries older than N days are deleted daily (default 180, 0 = off) |
 | `OIDC_ENABLED` + `OIDC_ISSUER` / `_CLIENT_ID` / `_CLIENT_SECRET` / `_REDIRECT_URL` | optional external login; local login stays active |
+| `OIDC_SYNC_DISPLAY_NAME` | `true` = take the display name from the token on every OIDC login and lock it in C2 |
+| `OIDC_REQUIRED_GROUPS` | access groups (comma-separated): only users with at least one of them in the token get in; otherwise a rejection page and no account. Empty = every signed-in user |
+| `OIDC_ADMIN_GROUPS` / `_MISSION_BUILDER_GROUPS` / `_ZEUS_GROUPS` / `_CREATE_PLANS_GROUPS` / `_TECHNICIAN_GROUPS` / `_MANAGE_MAPS_GROUPS` | rights groups per right. Empty = the right is managed by hand. Set = every OIDC login sets the right exactly as the groups say; each group grants only its own right |
+| `OIDC_GROUPS_CLAIM` / `OIDC_SCOPES` | name of the groups claim (default `groups`) / requested scopes (default `openid email profile`) |
+| `OIDC_PROVIDER_NAME` | name of the sign-in service on the login button (max. 40 characters) |
+| `LOCAL_LOGIN` | `all` (default) or `bootstrap-admin`: only the bootstrap admin can sign in locally as an emergency access, form at `/?local=1` |
+| `SESSION_TTL_HOURS` | session lifetime in hours; `0` = 7 days |
 
 ### Large map uploads (multi‑GB packages)
 
@@ -101,10 +121,12 @@ Sidebar **Administration**:
 
 | Item | Content |
 |---|---|
-| **Users & groups** | create local users, role, *may create plans*, *Mission builder*, *Zeus*, active/inactive, password reset (min. 12 characters; revokes the user's API tokens), Discord user ID, delete; groups with members and the same checkboxes |
-| **Log** | login attempts and all important actions, filterable |
-| **Storage** | storage use per project (images, documents, number of plans), largest first |
+| **Users & groups** | create local users, role, *may create plans*, *Mission builder*, *Zeus*, *Technician*, *Manage maps*, active/inactive, **link an account to an OIDC sign-in** (one-time link, 24 h), password reset (min. 12 characters; revokes the user's API tokens), Discord user ID, delete; groups with members and the same checkboxes |
+| **Log** | login attempts and all important actions, filterable (admin only) |
+| **Storage** | storage use per project (images, documents, number of plans) and per map, largest first (admin + technician) |
 | **Settings** | SIDC catalog upload, **maps** (from link, upload, update, DLC, delete), **repo sources** (Git / Gitea: list `.zip` / `.json` / `.xlsx` and import as map or catalog), **legal** (imprint and privacy policy as `.md`/`.txt`), **Discord bridge**, **Restart backend** (~5 s outage) |
+
+Who sees what: *Users & groups* and *Storage* are visible to admins and technicians (technicians read-only), the *Log* to admins only. Under *Settings*, maps and repo sources can only be managed by an admin or someone with the *manage maps* right; a technician sees the map list there read-only. Rights checkboxes can only be set by a local admin, see [Roles & visibility](SIDC-C2-Roles-Visibility).
 
 The UI is bilingual **DE / EN**; map place labels support 13 languages (independent of the UI language).
 

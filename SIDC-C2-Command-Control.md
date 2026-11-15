@@ -64,6 +64,8 @@ The admin sets the groups (checkboxes **Mission builder** / **Zeus** on a user o
 | [Admin & install](SIDC-C2-Admin-Install) | Docker deploy, `.env`, map packages, catalog files, map server / API tokens, admin area, architecture |
 | [API access](SIDC-C2-API) | client API & tokens, REST/WebSocket, public links, bridge, security |
 
+**Current version: 1.5.0.** New since 1.1: rights model with technician and *manage maps* (admin is administration only), access and rights from OIDC groups, installation from published images with a version tag, fill patterns and intermediate points, saved measuring lines, marker rotation, areas around markers, copy phase. Details on the pages above.
+
 ## 5. Related
 
 - [ATAKmaps](ATAKmaps) — the game‑connected companion tool C2 is derived from; produces the map

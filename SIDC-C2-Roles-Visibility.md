@@ -10,14 +10,21 @@ All permissions are checked **by the server on every action** (REST and WebSocke
 
 | Level | Where set | What it controls |
 |---|---|---|
-| **Global role** `admin` / `user` | admin area → *Users & groups* | admin has full access and the admin area; unknown OIDC users become `user` |
+| **Global role** `admin` / `user` | admin area → *Users & groups* | admin is **administration only**: create/deactivate users, log, admin area, normal (non-project) plans. No automatic mission builder/Zeus, no access to projects without membership; unknown OIDC users become `user` |
 | **may create plans** | checkbox on user or group | may create plans and plan folders, may clone plans |
-| **Mission builder** / **Zeus** | checkbox on user or group | the group (see 2). Without a checkbox you are a player. Admin counts as mission builder |
+| **Mission builder** / **Zeus** | checkbox on user or group | the group (see 2). Without a checkbox you are a player. Admin does **not** count as mission builder |
+| **Technician** | checkbox on user or group | storage and settings (catalogs, legal texts, restart), users and rights read-only, may create groups without rights. Does **not** include *manage maps* |
+| **Manage maps** | checkbox on user or group | import, update and delete maps and map sources without being admin |
 | **Plan ACL** | per plan → *Access / sharing* | who may open / edit a plan (see 3) |
 | **Project membership** | per project → *Members* | files, tasks, whiteboard, feedback of a project (see 4) — **not** plan access |
 | **ORBAT ACL** | per ORBAT → *ORBAT sharing* | who may read/edit an ORBAT and place/move its markers (see [ORBAT](SIDC-C2-ORBAT)) |
 
 Rights given to a **group** are inherited by all its members. `DEFAULT_USER_GROUP` in `.env` puts new users into a group automatically.
+
+- **System group `public`:** every user is an implicit member. It carries no rights and cannot be renamed or deleted; use it to share a plan with everyone.
+- **Mission builder in a project:** checkbox on the project member. It applies only to that project and its plans; only a global mission builder can grant it.
+- **Who grants rights:** only a **local admin** (account without an OIDC identity). Group rights can only be set by someone who is a member of that group. The bootstrap admin account is protected: it cannot be deleted, and its rights and password are managed through the server configuration only.
+- **Rights from OIDC groups (since 1.5.0, optional):** `OIDC_ADMIN_GROUPS`, `OIDC_MISSION_BUILDER_GROUPS`, `OIDC_ZEUS_GROUPS`, `OIDC_CREATE_PLANS_GROUPS`, `OIDC_TECHNICIAN_GROUPS` and `OIDC_MANAGE_MAPS_GROUPS` each bind one right to groups of the identity provider. Every login sets it exactly as the groups say, and the admin area shows it locked for OIDC accounts. Each group grants only its own right. Details: [Admin & install](SIDC-C2-Admin-Install).
 
 ## 2. The three groups
 

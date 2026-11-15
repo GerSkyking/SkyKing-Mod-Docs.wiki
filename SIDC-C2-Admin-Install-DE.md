@@ -29,9 +29,12 @@ Der **Docker-Compose-Stack** hat die Dienste `db`, `backup` (rotierender `pg_dum
 
 ```bash
 cp deploy/.env.example .env
-# .env anpassen: Passwörter, SECRET_KEY (oder leer -> auto), FORWARDED_ALLOW_IPS, MAP_IMPORT_MAX_MB
+cp docker-compose.example.yml docker-compose.yml
+# .env anpassen: Passwörter, SECRET_KEY (oder leer -> auto), FORWARDED_ALLOW_IPS, MAP_IMPORT_MAX_MB, SIDC_IMAGE_TAG
 docker compose up -d
 ```
+
+Seit 1.1.0 wird nichts mehr gebaut: Der Stack zieht das fertige Image `ghcr.io/gerskyking/sidc---c2---command-control` mit dem Tag aus `SIDC_IMAGE_TAG`. Die eigene `docker-compose.yml` ist eine lokale Kopie der Vorlage.
 
 Dann im Reverse Proxy einen Proxy-Host auf `http://<docker-host>:8080` anlegen und
 **WebSocket-Unterstützung aktivieren**. Erst-Login mit `BOOTSTRAP_ADMIN_USER` /
@@ -40,13 +43,23 @@ Dann im Reverse Proxy einen Proxy-Host auf `http://<docker-host>:8080` anlegen u
 Bestehendes Deployment aktualisieren (Migrationen laufen beim Start):
 
 ```bash
-cd /opt/sidc-c2 && git pull && docker compose up -d --build
+# in der .env SIDC_IMAGE_TAG auf die neue Version setzen, z. B. 1.5.0
+docker compose pull && docker compose up -d
+```
+
+`SIDC_IMAGE_TAG` kann eine feste Version (`1.5.0`, empfohlen), eine Reihe (`1.5` = nur Patch-Releases) oder `latest` sein. Vor dem Update das Backup prüfen. Rollback: alten Tag setzen und den Befehl wiederholen.
+
+Passwort eines lokalen Kontos zurücksetzen (Konto, Daten und Rechte bleiben; Sitzungen und API-Tokens werden widerrufen):
+
+```bash
+docker compose exec backend python -m app.cli reset-password admin
 ```
 
 ### `.env`-Werte
 
 | Variable | Bedeutung |
 |----------|-----------|
+| `SIDC_IMAGE_TAG` | Version des Backend-Images (`1.5.0`, `1.5` oder `latest`) |
 | `HTTP_PORT` | Container-Port (Default `8080`) |
 | `FORWARDED_ALLOW_IPS` | IP(s) des Proxys, dem `X-Forwarded-*` geglaubt wird |
 | `COOKIE_SECURE` | `auto` / `true` / `false` — Secure-Flag des Session-Cookies (Produktion hinter TLS: `true`) |
@@ -65,6 +78,13 @@ cd /opt/sidc-c2 && git pull && docker compose up -d --build
 | `ROAD_COLOR_MAIN` / `_SECONDARY` / `_PATH` | Standardfarben der Straßen (Nutzer können sie pro Browser überschreiben) |
 | `AUDIT_LOG_RETENTION_DAYS` | Audit-Einträge älter als N Tage werden täglich gelöscht (Default 180, 0 = aus) |
 | `OIDC_ENABLED` + `OIDC_ISSUER` / `_CLIENT_ID` / `_CLIENT_SECRET` / `_REDIRECT_URL` | optionaler externer Login; lokaler Login bleibt aktiv |
+| `OIDC_SYNC_DISPLAY_NAME` | `true` = Anzeigename bei jedem OIDC-Login aus dem Token übernehmen und in C2 sperren |
+| `OIDC_REQUIRED_GROUPS` | Zugangsgruppen (kommagetrennt): nur wer eine davon im Token hat, kommt hinein; sonst Ablehnungsseite, kein Konto. Leer = jeder angemeldete Nutzer |
+| `OIDC_ADMIN_GROUPS` / `_MISSION_BUILDER_GROUPS` / `_ZEUS_GROUPS` / `_CREATE_PLANS_GROUPS` / `_TECHNICIAN_GROUPS` / `_MANAGE_MAPS_GROUPS` | Rechtegruppen je Recht. Leer = Recht wird von Hand gepflegt. Gesetzt = jeder OIDC-Login setzt das Recht genau nach den Gruppen; jede Gruppe gibt nur ihr eigenes Recht |
+| `OIDC_GROUPS_CLAIM` / `OIDC_SCOPES` | Name des Gruppen-Claims (Default `groups`) / angeforderte Scopes (Default `openid email profile`) |
+| `OIDC_PROVIDER_NAME` | Name des Anmeldedienstes auf dem Anmeldeknopf (max. 40 Zeichen) |
+| `LOCAL_LOGIN` | `all` (Default) oder `bootstrap-admin`: lokal nur noch der Start-Admin als Notfallzugang, Formular unter `/?local=1` |
+| `SESSION_TTL_HOURS` | Sitzungsdauer in Stunden; `0` = 7 Tage |
 
 ### Große Karten-Uploads (Pakete mit mehreren GB)
 
@@ -101,10 +121,12 @@ Sidebar **Administration**:
 
 | Eintrag | Inhalt |
 |---|---|
-| **Benutzer & Gruppen** | lokale Nutzer anlegen, Rolle, *darf Pläne erstellen*, *Missionsbau*, *Zeus*, aktiv/deaktiviert, Passwort-Reset (min. 12 Zeichen; widerruft die API-Tokens des Nutzers), Discord-Nutzer-ID, löschen; Gruppen mit Mitgliedern und denselben Häkchen |
-| **Log** | Login-Versuche und alle wichtigen Aktionen, filterbar |
-| **Speicher** | Speicherverbrauch je Projekt (Bilder, Dokumente, Anzahl Pläne), größte zuerst |
+| **Benutzer & Gruppen** | lokale Nutzer anlegen, Rolle, *darf Pläne erstellen*, *Missionsbau*, *Zeus*, *Techniker*, *Karten verwalten*, aktiv/deaktiviert, **Konto mit OIDC-Anmeldung verbinden** (Einmal-Link, 24 h), Passwort-Reset (min. 12 Zeichen; widerruft die API-Tokens des Nutzers), Discord-Nutzer-ID, löschen; Gruppen mit Mitgliedern und denselben Häkchen |
+| **Log** | Login-Versuche und alle wichtigen Aktionen, filterbar (nur Admin) |
+| **Speicher** | Speicherverbrauch je Projekt (Bilder, Dokumente, Anzahl Pläne) und je Karte, größte zuerst (Admin + Techniker) |
 | **Einstellungen** | SIDC-Katalog-Upload, **Karten** (per Link, Hochladen, Aktualisieren, DLC, Löschen), **Repo-Quellen** (Git / Gitea: `.zip` / `.json` / `.xlsx` auflisten und als Karte oder Katalog importieren), **Rechtliches** (Impressum und Datenschutz als `.md`/`.txt`), **Discord-Brücke**, **Backend neu starten** (~5 s Ausfall) |
+
+Wer was sieht: *Benutzer & Gruppen* und *Speicher* sehen Admin und Techniker (Techniker nur lesend), das *Log* nur Admins. Unter *Einstellungen* verwaltet Karten und Repo-Quellen nur, wer Admin ist oder das Recht *Karten verwalten* hat; ein Techniker sieht die Kartenliste dort nur zum Lesen. Rechte-Häkchen setzt nur ein lokaler Admin, siehe [Rollen & Sichtbarkeit](SIDC-C2-Roles-Visibility-DE).
 
 Die UI ist zweisprachig **DE / EN**; Karten-Ortslabel gibt es in 13 Sprachen (unabhängig von der UI-Sprache).
 
