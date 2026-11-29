@@ -34,7 +34,7 @@
 | **`$profile:`** | Pfad-Präfix für das Spieler- (oder Dedicated-Server-) Profilverzeichnis. |
 | **`GetInstance()`** | Das Singleton-Zugriffsmuster in allen drei Mods. |
 | **`Settings.json`** | SIDC: die admin-editierbare Server-Settings-Datei in `$profile:SIDC_Framework/ServerSettings/`. |
-| **`SMX_ConfigV3.Json`** | SMX: die server-geladene, an Clients replizierte Config-Datei. |
+| **`SMX_ConfigV4.Json`** | SMX: die server-geladene, an Clients replizierte Config-Datei. |
 | **QWERTZ-Hinweis** | `KC_*`-Tastenkonstanten sind US-QWERTY-Scancode-Positionen; auf einer deutschen Tastatur sind Y/Z physisch vertauscht. |
 
 ## Konfigurationsdateien
@@ -43,7 +43,7 @@ Jede `.conf`-/`.json`-/`.bin`-/`.txt`-Datei, die die SkyKing-Mods lesen oder sch
 
 | Datei | Mod | Bearbeitet von | Zweck |
 |-------|-----|-----------------|-------|
-| `$profile:SMX_ConfigV3.Json` | SMX | Server-Admin | Serverweite Feature-Flags (Mini/Big/Papierkarte erlauben, BFT-Anzeige, Geräte-ID/-Info sperren/erzwingen) — siehe [Server- & Admin-Handbuch](Server-Admin-Guide-DE). |
+| `$profile:SMX_ConfigV4.Json` | SMX | Server-Admin | Serverweite Feature-Flags (Mini/Big/Papierkarte erlauben, BFT-Anzeige, Geräte-ID/-Info sperren/erzwingen, Autostart-Verzögerung) — siehe [Server- & Admin-Handbuch](Server-Admin-Guide-DE). |
 | `$profile:SMX_settings.bin` | SMX | Spieler (im Spiel) | Pro-Spieler-Tablet- und HUD-Settings — siehe [Client-Einstellungen](Client-Settings-Guide-DE). |
 | `$profile:SMX_MirrorSettings.json` | SMX | Spieler (Datei, UI geplant) | Einstellungen der Bildschirm-Spiegelung (Reichweite, max. Anzeigen, Qualität, Feeds) — siehe [Bildschirm-Spiegelung](SMX-Screen-Mirror-DE) (WIP). |
 | `Configs/Faction Config/SMX_Faction_*.conf` (`SMX_FactionConfig`) | SMX | Mod-Dev (Rebuild) | Pro Item: welche echten Spiel-Fraktionen (`SCR_FactionManager`-Keys) als eigene Fraktion für den SMX-Fraktionskanal dieses Items zählen. |

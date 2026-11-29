@@ -34,7 +34,7 @@
 | **`$profile:`** | Path prefix for the player (or dedicated‑server) profile directory. |
 | **`GetInstance()`** | The singleton access pattern used throughout all three mods. |
 | **`Settings.json`** | SIDC: the admin‑editable server settings file in `$profile:SIDC_Framework/ServerSettings/`. |
-| **`SMX_ConfigV3.Json`** | SMX: the server‑loaded, client‑replicated config file. |
+| **`SMX_ConfigV4.Json`** | SMX: the server‑loaded, client‑replicated config file. |
 | **QWERTZ note** | `KC_*` key constants are US‑QWERTY scancode positions; on a German keyboard Y/Z are physically swapped. |
 
 ## Config files
@@ -43,7 +43,7 @@ Every `.conf`/`.json`/`.bin`/`.txt` file the SkyKing mods read or write, and wha
 
 | File | Mod | Edited by | Purpose |
 |------|-----|-----------|---------|
-| `$profile:SMX_ConfigV3.Json` | SMX | Server admin | Server‑wide feature‑flag toggles (Mini/Big/paper‑map allow, BFT display, lock/force Device ID & info) — see [Server & Admin Guide](Server-Admin-Guide). |
+| `$profile:SMX_ConfigV4.Json` | SMX | Server admin | Server‑wide feature‑flag toggles (Mini/Big/paper‑map allow, BFT display, lock/force Device ID & info, autostart delay) — see [Server & Admin Guide](Server-Admin-Guide). |
 | `$profile:SMX_settings.bin` | SMX | Player (in‑game) | Per‑player tablet + HUD settings — see [Client Settings Guide](Client-Settings-Guide). |
 | `$profile:SMX_MirrorSettings.json` | SMX | Player (file, UI planned) | Screen‑mirror settings (range, max displays, quality, feeds) — see [Screen Mirror](SMX-Screen-Mirror) (WIP). |
 | `Configs/Faction Config/SMX_Faction_*.conf` (`SMX_FactionConfig`) | SMX | Mod dev (rebuild) | Per‑item: which real game factions (`SCR_FactionManager` keys) count as that item's own faction for the SMX faction channel. |
