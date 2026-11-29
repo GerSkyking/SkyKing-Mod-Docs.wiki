@@ -8,9 +8,9 @@ How to run and configure the SkyKing mods on a dedicated server.
 
 ### Config file
 
-`$profile:SMX_ConfigV3.Json` — **loaded only by the server**, then replicated to every client (`SMX_ConfigData`). Players cannot change these. If the file does not exist it is created from the mod defaults on first start. The `V3` in the filename is a schema version — it is bumped on breaking format changes. The config is read **once at server start**: after editing the file, restart the server.
+`$profile:SMX_ConfigV4.Json` — **loaded only by the server**, then replicated to every client (`SMX_ConfigData`). Players cannot change these. If the file does not exist it is created from the mod defaults on first start. The `V4` in the filename is a schema version — it is bumped on breaking format changes. The config is read **once at server start**: after editing the file, restart the server.
 
-**Migration (V2 / V1 → V3):** if no `SMX_ConfigV3.Json` exists, the server looks for `SMX_ConfigV2.Json` and then for `SMX_ConfigV1.Json`, takes over all values it finds, fills the new keys with their defaults (V3 added `bftShowMarkersOnMap`) and writes `SMX_ConfigV3.Json`. The old files are left in place but no longer read — edit only the V3 file from then on.
+**Migration (V3 / V2 / V1 → V4):** if no `SMX_ConfigV4.Json` exists, the server looks for `SMX_ConfigV3.Json`, then `SMX_ConfigV2.Json`, then `SMX_ConfigV1.Json`, takes over all values it finds, fills the new keys with their defaults (V3 added `bftShowMarkersOnMap`, V4 added `autoStartDelay*`) and writes `SMX_ConfigV4.Json`. The old files are left in place but no longer read — edit only the V4 file from then on.
 
 | Key | Default | Effect |
 |-----|---------|--------|
@@ -28,11 +28,15 @@ How to run and configure the SkyKing mods on a dedicated server.
 | `bftShowPlayerName` | `false` | BFT marker shows the real player name |
 | `bftShowAllSquadLeaderMarkers` | `false` | Keep the vanilla squad‑leader map markers visible on the SMX map too, instead of suppressing them when a matching SMX tracker marker exists |
 | `bftShowMarkersOnMap` | `true` | Show SMX BFT tracker markers on the normal map (paper map `M` / full‑screen map). `false` hides them there; the SMX map on the tablet is unaffected |
-| `bftShowZeus` | `true` | Zeus (full editor open) sees all BFT tracker markers, on the Zeus map and the normal map, without needing a tablet / faction / sub-channel match |
+| `bftShowZeus` | `true` | Zeus (full editor open) sees the BFT tracker markers of **their own faction**, on the Zeus map and the normal map, without needing a tablet / sub-channel match. Enemy markers stay hidden |
+| `bftShowAllZeus` | `false` | Zeus (full editor open) sees **all** BFT tracker markers, including other factions, with no tablet / faction / sub-channel check. Overrides `bftShowZeus`. Can also be enabled per Zeus at runtime, see [Zeus BFT API](#zeus-bft-api) |
 | `lockDeviceID` | `false` | Players cannot change their Device ID (field greyed out in the tablet's Settings mode) |
 | `lockDeviceInfo` | `false` | Players cannot change their Device info (field greyed out in the tablet's Settings mode) |
 | `autoReinitDeviceInfo` | `false` | Server forces the default Device info: the player name |
 | `autoReinitDeviceID` | `false` | Server forces the default Device ID: the group name, or the player name if the player has no group |
+| `autoStartDelay` | `false` | Delay the tablet's **autostart**: instead of powering on immediately, each tablet waits a random time between `autoStartDelayMin` and `autoStartDelayMax` seconds |
+| `autoStartDelayMin` | `1` | Shortest autostart delay in seconds (values below 0 are treated as 0) |
+| `autoStartDelayMax` | `30` | Longest autostart delay in seconds (no upper limit; if smaller than Min the two are swapped) |
 
 ### What the BFT settings do
 
@@ -40,9 +44,46 @@ BFT (Blue Force Tracking) shows tracker devices (tablets, UTD, SMT) as markers o
 
 - **Marker name** (`bftShowDeviceID`, `bftShowDeviceInfo`, `bftShowPlayerName`): decide what the label of a BFT marker is built from. They can be combined; with all three off the marker has no name. The name is supplied by the owner's tablet (the server remembers the last name pushed by the client), so it is cosmetic and not validated.
 - **`bftShowMarkersOnMap`** (`true` = default): master switch for BFT tracker markers on the **normal map** (paper map `M` / full-screen map). `false` hides all SMX tracker markers there. The SMX map on the tablet (Hand / Mini / Big) is not affected, and vanilla squad-leader markers stay visible on the normal map either way.
-- **`bftShowZeus`** (`true` = default): a Zeus / Game Master with the **full** editor open sees all BFT tracker markers — including on the Zeus map — with no tablet, faction or sub-channel check. `false` makes Zeus subject to the same visibility rules as everyone else. Limited editors do not count.
+- **`bftShowZeus`** (`true` = default): a Zeus / Game Master with the **full** editor open sees the BFT tracker markers of their **own faction** — including on the Zeus map — without needing an active tablet or a sub-channel match. A BLUFOR Zeus without a tablet sees all BLUFOR markers but no enemy markers. Markers without a faction key are always shown. `false` (and no other Zeus setting) makes Zeus subject to the same visibility rules as everyone else. Limited editors do not count.
+- **`bftShowAllZeus`** (`false` = default): like `bftShowZeus`, but the Zeus sees **all** BFT tracker markers of every faction — no tablet, faction or sub-channel check. Takes precedence over `bftShowZeus` (with `true` the faction filter is off). Also works when `bftShowZeus` is `false`.
+
+> **Upgrade note:** before `bftShowAllZeus` existed, `bftShowZeus: true` showed *all* markers. It now only shows the Zeus' own faction. To keep the old behaviour set `bftShowAllZeus: true`. The new key is added to an existing `SMX_ConfigV4.Json` automatically at the next server start.
+
+### Zeus BFT API
+
+Besides the server-wide `bftShowAllZeus`, the "sees **all** markers" mode can be switched **per Zeus at runtime**, e.g. from a mission script, a GameMode component or an admin tool. Server only.
+
+```c
+SMX_API.SetZeusShowAllBFT(playerId, true);   // this Zeus now sees ALL BFT markers
+SMX_API.SetZeusShowAllBFT(playerId, false);  // back to the server config
+```
+
+Full reference of the public mod API: [SMX API](SMX-API). The calls below are the underlying `SMX_ReplicationManager` methods; `SMX_API` offers the same checks as static wrappers.
+
+| Method | Where | Description |
+|--------|-------|-------------|
+| `void SetZeusShowAllBFT(int playerId, bool enabled)` | server only (no-op on clients) | Enables / disables the "all markers" override for one player. Applied immediately: the player's marker stream is recalculated, also while the editor is open. Replicated to all clients. |
+| `bool IsZeusShowAllBFTOverride(int playerId)` | server + client | `true` if this player was enabled via `SetZeusShowAllBFT`. |
+| `bool IsZeusShowAllBFT(int playerId)` | server + client | `true` if the player sees all markers as Zeus: `bftShowAllZeus` **or** individual override. |
+| `bool IsZeusBFTAllowed(int playerId)` | server + client | `true` if the player sees BFT markers as Zeus at all: `bftShowZeus` **or** `IsZeusShowAllBFT`. |
+| `bool IsConfigBFTShowZeus()` / `bool IsConfigBFTShowAllZeus()` | server + client | Raw values of the two config keys. |
+| `bool IsLocalZeusSeeingAllBFT()` | client | `true` if the local player has the full editor open and may see BFT markers (own faction or all, the server decides what is streamed). Controls whether the Zeus map / normal map draw the trackers. |
+
+Rules:
+- The override only takes effect while the player has the **full** editor open (limited editors do not count), like the config keys.
+- It works independently of the config: with `bftShowZeus: false` and `bftShowAllZeus: false` the enabled Zeus still sees everything, all others see nothing extra.
+- It is **not persistent**: it is removed when the player disconnects and after a server restart. Set it again after the player has joined (e.g. on `OnPlayerRegistered`).
+- Resolution order per Zeus: individual override or `bftShowAllZeus` → all markers; otherwise `bftShowZeus` → own faction only; otherwise normal rules.
 - **`bftShowAllSquadLeaderMarkers`** (`false` = default): controls the vanilla squad-leader markers for players who have an active tablet. With `false`, a squad-leader marker is hidden as soon as someone in that group already has an SMX tracker marker, so the leader is not shown twice (on the SMX map by widget culling, and the server also stops streaming the marker to that player). With `true`, the vanilla squad-leader markers stay visible in addition to the SMX markers.
 
+
+### What the autostart delay does
+
+With the player option *Auto start* on, the tablet normally powers on as soon as it is initialised — so all devices start and sync at the same moment after mission start. With `autoStartDelay` = `true` every client rolls its own random delay between `autoStartDelayMin` and `autoStartDelayMax` seconds first, which spreads the start-up and sync load over time.
+
+- Only the autostart on initialisation is delayed. Powering on manually, or deliberately unfolding the K23 mount, still switches on immediately.
+- If the player powers the tablet on manually, drops it, dies or the tablet is reset during the wait, the pending autostart is discarded.
+- With `autoStartDelay` = `false` autostart behaves as before (immediate).
 
 **Lock vs. AutoReinit:**
 - **Lock** only stops editing — whatever name the player already has stays.
@@ -83,7 +124,7 @@ Channels, physical channels, the Quick‑Marker menu tree and phase‑line color
 
 | Key | `.conf` default | Effect | Replicated to clients? |
 |-----|-----------------|--------|------------------------|
-| `settingsVersion` | `9` | Schema version | no |
+| `settingsVersion` | `12` | Schema version | no |
 | `maxMarkersPerPlayer` | `50` | Max simultaneously placed SIDC markers per player. `0` = unlimited. Enforced in `SIDC_MarkerAuthorityComponent.ProcessCreateMarker()`. | no (server‑enforced) |
 | `maxDrawingPointsPerPlayer` | `10000` | Separate limit for line‑drawing points (each point of a segment / chain is its own marker with a placeholder SIDC). Does **not** count against `maxMarkersPerPlayer` and vice‑versa. `0` = unlimited. | no (server‑enforced + local pre‑check) |
 | `allowAllPhysicalChannel` | `1` | Players may set physical channel to "All" and see markers from every physical channel. Off = "All" entry hidden everywhere + physical gate always enforced. | **yes** (`RplProp`) |
@@ -91,7 +132,27 @@ Channels, physical channels, the Quick‑Marker menu tree and phase‑line color
 | `isPublicLoadSaveAllow` | `0` | On = every player may use the Save/Load menu (`Ctrl+S`/`Ctrl+L`). | **yes** (checked client‑side for the menu keybind) |
 | `isAdminZeusLoadSaveAllow` | `1` | Only while `isPublicLoadSaveAllow` is off: server host / declared admin / current Zeus/GM may save/load; nobody else. Both off = feature fully disabled. Fallback default if config missing = `true` (safer than fully open or fully closed). | **yes** |
 | `serverExportMarkers` | `0` | Server periodically writes `SIDC_PlacedMarkers.json` (via `SIDC_MarkerExporter`), independent of the client‑side export toggle in `SIDC_PlayerProfile`. | no |
+| `allowVanillaMarkers` | `1` | Vanilla marker menus (Custom / Military Marker, radial category, quick‑marker key, edit dialog) allowed. Off = blocked and hidden for everyone. Already placed vanilla markers stay. | **yes** |
+| `zeusSeeFactionMarkers` | `1` | A Zeus (editor open, full powers) sees **all markers and drawings of their own faction** on the Zeus map, regardless of channel, physical channel and group. See [Zeus marker view](#zeus-marker-view). | **yes** |
+| `zeusSeeAllMarkers` | `0` | A Zeus sees **all markers and drawings of all factions** on the Zeus map. Overrides `zeusSeeFactionMarkers`. Single Zeus can get this via API without the setting. | **yes** |
 | `serverMarkerSyncIntervalMs` | `1000` | Interval (ms) between server marker‑export write attempts. | no |
+
+### Zeus marker view
+
+Applies only on the **Zeus map**: the player has the editor open with full Game Master powers (not a "limited" editor). It affects SIDC markers **and** drawings / phase lines (a line is shown wherever its points are shown). Without the editor open, normal channel / physical channel / group rules apply.
+
+| Setting | What the Zeus sees on the Zeus map |
+|---------|------------------------------------|
+| both `0` | Nothing extra – normal rules (as for any player). |
+| `zeusSeeFactionMarkers` = `1` (default) | All markers / drawings whose **owner has the same faction as the Zeus**, regardless of channel, physical channel and group. Enemy markers follow the normal rules. |
+| `zeusSeeAllMarkers` = `1` | **Everything**, all factions, incl. system markers. Has priority over `zeusSeeFactionMarkers`. |
+| single Zeus via API | Same as `zeusSeeAllMarkers`, only for that player – see [SIDC API](SIDC-API#9-zeus-map-view). |
+
+Notes:
+- The faction of a marker is the faction of its owner. System markers (owner `-1`) and markers of players who already left have no faction: they are **not** covered by `zeusSeeFactionMarkers`, only by "see all".
+- A Zeus without a faction (never spawned) sees no extra own‑faction markers.
+- The filter runs on the client. All markers are already synced to every client, so this is a view setting, not an access control. Opening the Zeus map applies it immediately; opening or closing the editor while a map is already open can take up to ~3 s to update.
+- **Upgrade note:** `zeusSeeFactionMarkers` is on by default, so Zeus now see their own faction's markers even on other channels. Set it to `0` in `Settings.json` for the old behaviour.
 
 ### `SIDC_ServerDefaultValues.conf` (client behaviour, NOT in `Settings.json`)
 

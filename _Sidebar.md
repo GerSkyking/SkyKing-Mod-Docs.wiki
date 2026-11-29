@@ -15,6 +15,7 @@
 - [Camera functions (Fnc1/Fnc2, NV)](SMX-Camera-Functions)
 - [Drones (WIP)](SMX-Drones)
 - [SecondMap Bridge (map provider)](SMX-SecondMap-Bridge)
+- [SMX API (for mods)](SMX-API)
 - [Chat API (for mods)](SMX-Chat-API)
 - [Screen Mirror & Tablet ID (WIP)](SMX-Screen-Mirror)
 
@@ -24,6 +25,7 @@
 **SIDC-Framework (SIDC)**
 - [Overview & Usage](SIDC-Framework)
 - [Channel System](SIDC-Framework-Channels)
+- [SIDC API (for mods)](SIDC-API)
 - [SecondMap (DLC, WIP)](SIDC-SecondMap)
 
 **Throw Back Grenade (TBG)**
@@ -61,6 +63,7 @@
 - [Kamera-Funktionen (Fnc1/Fnc2, NV)](SMX-Camera-Functions-DE)
 - [Drohnen (in Arbeit)](SMX-Drones-DE)
 - [SecondMap-Bridge (Kartenanbieter)](SMX-SecondMap-Bridge-DE)
+- [SMX-API (für Mods)](SMX-API-DE)
 - [Chat-API (für Mods)](SMX-Chat-API-DE)
 - [Bildschirm-Spiegelung & Tablet-ID (in Arbeit)](SMX-Screen-Mirror-DE)
 
@@ -70,6 +73,7 @@
 **SIDC-Framework (SIDC)**
 - [Überblick & Bedienung](SIDC-Framework-DE)
 - [Kanalsystem](SIDC-Framework-Channels-DE)
+- [SIDC-API (für Mods)](SIDC-API-DE)
 - [SecondMap (DLC, in Arbeit)](SIDC-SecondMap-DE)
 
 **Throw Back Grenade (TBG)**

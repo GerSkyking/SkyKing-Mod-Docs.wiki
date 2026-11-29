@@ -4,7 +4,7 @@
 
 > Quelle: `SkyMap-X-DEV` · Projekt-ID `SkyMapX` (GUID `6718FE4BBDA71C7C`) · erscheint im Workshop als **SkyMap-X**.
 > Verifiziert gegen `Scripts/Game/Components/SMX_MainComponentX.c`, `Scripts/Game/UserAction/*.c`, `Configs/System/keyBindingMenu.conf`, `Configs/System/chimeraInputCommon.conf` (Stand: 2026‑08).
-> Siehe auch: [Abläufe (Schritt für Schritt)](SkyMap-X-Workflows-DE) · [Kamera-Funktionen](SMX-Camera-Functions-DE) · [SecondMap-Bridge](SMX-SecondMap-Bridge-DE) · [Chat-API](SMX-Chat-API-DE) · [Bildschirm-Spiegelung & Tablet-ID](SMX-Screen-Mirror-DE)
+> Siehe auch: [Abläufe (Schritt für Schritt)](SkyMap-X-Workflows-DE) · [Kamera-Funktionen](SMX-Camera-Functions-DE) · [SecondMap-Bridge](SMX-SecondMap-Bridge-DE) · [SMX-API](SMX-API-DE) · [Chat-API](SMX-Chat-API-DE) · [Bildschirm-Spiegelung & Tablet-ID](SMX-Screen-Mirror-DE)
 
 ## 1. Kurzbeschreibung
 
@@ -145,7 +145,7 @@ Es gibt **zwei** Stellen zum Konfigurieren von SkyMap-X — beide pro Spieler, b
 
 ## 5. Server-Einstellungen
 
-Serverseitig verwaltet (`$profile:SMX_ConfigV3.Json`, nur vom Server einmalig beim Start geladen und an alle Clients repliziert; eine alte `SMX_ConfigV2.Json` / `SMX_ConfigV1.Json` wird automatisch übernommen). Siehe [Server- & Admin-Handbuch](Server-Admin-Guide-DE).
+Serverseitig verwaltet (`$profile:SMX_ConfigV4.Json`, nur vom Server einmalig beim Start geladen und an alle Clients repliziert; eine alte `SMX_ConfigV3.Json` / `SMX_ConfigV2.Json` / `SMX_ConfigV1.Json` wird automatisch übernommen). Siehe [Server- & Admin-Handbuch](Server-Admin-Guide-DE).
 
 | Flag | Wirkung |
 |------|---------|

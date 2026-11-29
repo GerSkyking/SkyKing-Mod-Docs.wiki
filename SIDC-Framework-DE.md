@@ -76,7 +76,7 @@ Startwerte liegen im Mod-PBO (`Configs/SIDC_ServerDefaultSettings.conf`, `Config
 
 | Schlüssel (`Settings.json`) | Standard | Wirkung |
 |----------------------------|----------|---------|
-| `settingsVersion` | `9` (conf) / selbstheilend | Schema-Version; fehlende neue Schlüssel werden mit dem Mod-Default aufgefüllt und die Datei neu geschrieben. |
+| `settingsVersion` | `12` (conf) / selbstheilend | Schema-Version; fehlende neue Schlüssel werden mit dem Mod-Default aufgefüllt und die Datei neu geschrieben. |
 | `maxMarkersPerPlayer` | `50` | Max. gleichzeitig platzierte SIDC-Marker pro Spieler. `0` = kein Limit. |
 | `maxDrawingPointsPerPlayer` | `10000` | Eigenes Limit für Linien-Zeichenpunkte (jeder Punkt eines Segments / einer Chain); zählt **nicht** gegen `maxMarkersPerPlayer`. `0` = kein Limit. |
 | `allowAllPhysicalChannel` | `1` (conf) / `false` (Fallback) | Erlaubt Spielern physischen Kanal „All" und dadurch Marker aus jedem physischen Kanal. An Clients repliziert. |
@@ -84,6 +84,9 @@ Startwerte liegen im Mod-PBO (`Configs/SIDC_ServerDefaultSettings.conf`, `Config
 | `isPublicLoadSaveAllow` | `0` / `false` | Wenn an: **jeder** Spieler darf das Speichern/Laden-Menü nutzen (`Strg+S`/`Strg+L`). |
 | `isAdminZeusLoadSaveAllow` | `1` / `true` | Nur relevant solange obiges aus ist: Server-Host / deklarierter Admin / aktueller Zeus/GM dürfen speichern/laden; alle anderen nicht. Aus + aus = Feature komplett deaktiviert. |
 | `serverExportMarkers` | `0` / `false` | Server schreibt periodisch `SIDC_PlacedMarkers.json` (unabhängig vom Client-Export-Toggle). |
+| `allowVanillaMarkers` | `1` | Vanilla-Marker-Menüs erlaubt; aus = für alle gesperrt. An Clients repliziert. |
+| `zeusSeeFactionMarkers` | `1` | Zeus (Editor offen) sieht auf der Zeus-Karte alle Marker + Zeichnungen der **eigenen Fraktion**, unabhängig von Channel / physischem Channel / Gruppe. Repliziert. |
+| `zeusSeeAllMarkers` | `0` | Zeus sieht Marker + Zeichnungen **aller Fraktionen** auf der Zeus-Karte. Hat Vorrang vor dem obigen. Einzelner Zeus per [SIDC-API](SIDC-API-DE#9-zeus-kartensicht). Repliziert. |
 | `serverMarkerSyncIntervalMs` | `1000` | Intervall (ms) zwischen Server-Marker-Export-Schreibversuchen. |
 
 Client-only-Werte in `SIDC_ServerDefaultValues.conf` (**nicht** serverseitig durchgesetzt, keine Replikation — reines Client-Verhalten):
@@ -97,6 +100,8 @@ Client-only-Werte in `SIDC_ServerDefaultValues.conf` (**nicht** serverseitig dur
 ## 5. Kanalsystem
 
 Das Kanalmodell (Side, Group, Command, Air, Artillery, Infantry, BFT + physisch Map/ATAK/All) und die kanalübergreifenden Sichtbarkeits-Prozentregeln sind auf der eigenen Seite [Kanalsystem](SIDC-Framework-Channels-DE) dokumentiert.
+
+Andere Mods (Zeus-Module, GameModes, Missions-Scripts, Bridges) legen Marker über die öffentliche Script-Schnittstelle `SIDC_API` an, ändern, löschen und fragen sie ab, siehe [SIDC-API](SIDC-API-DE).
 
 ## 6. Quick-Marker-Konfiguration
 
@@ -117,7 +122,7 @@ Marker-Definitionen selbst: `Configs/AllMarkers/AllMarkers.conf` + `Configs/AllM
 
 ## 7. Architektur (kurz)
 
-- `Scripts/Game/SIDC/Core/` — `SIDC_Service` (Ziffern-Helfer), `SIDC_Symbol`, `SIDC_JsonUtil`, `SIDC_EPlayerRole`.
+- `Scripts/Game/SIDC/Core/` — `SIDC_Service` (Ziffern-Helfer), `SIDC_Symbol`, `SIDC_JsonUtil`, `ESIDC_PlayerRole`.
 - `Scripts/Game/SIDC/FrameworkMod/` — Controller & Menüs: Marker-Menü, Kanalwechsel, Zeichnen, Inspizieren, Laden/Speichern, Undo, Zwischenablage; `SIDC_MarkerAuthorityComponent` (Server-Autorität: erzwingt `maxMarkersPerPlayer`, Load/Save-Gating, repliziert Physische-Kanal- & Load/Save-Flags), `SIDC_PlayerIdentityComponent`, `SIDC_PlayerControllerBridge`.
 - `Scripts/Game/SIDC/Marker/` — `SIDC_MarkerFactory`, `SIDC_MarkerRequestProcessor`, `SIDC_MarkerExporter`, Favoriten-Store, `SIDC_SavedMarkerFile`.
 - `Scripts/Game/SIDC/Map/` — Menüs (Dimensions-/Richtungsauswahl, Favoriten, Letzte-Marker-Liste, Vorschau), Rendering (`SIDC_PhaseLineRenderer`, `SIDC_MarkerVisibilityRegistry`), Session-Objekte (Linienzeichnen / Phase-Line / Marker-Build / Undo-Redo).

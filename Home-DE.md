@@ -22,7 +22,7 @@ Zentrale Dokumentation der **SkyKing**-Mods für Arma Reforger.
 ## Einstieg
 
 - **Spieler** → [SkyMap-X](SkyMap-X-DE) · [SpeedUI](SpeedUI-DE) · [SIDC-Framework](SIDC-Framework-DE) · [Throw Back Grenade](Throw-Back-Grenade-DE) · [ATAKmaps](ATAKmaps-DE) · [Tastenbelegung](Keybinds-DE)
-- **SkyMap-X im Detail** → [Abläufe](SkyMap-X-Workflows-DE) · [Kamera-Funktionen](SMX-Camera-Functions-DE) · [SecondMap-Bridge](SMX-SecondMap-Bridge-DE) · [Chat-API (für Mods)](SMX-Chat-API-DE) · [Glossar](Glossary-DE)
+- **SkyMap-X im Detail** → [Abläufe](SkyMap-X-Workflows-DE) · [Kamera-Funktionen](SMX-Camera-Functions-DE) · [SecondMap-Bridge](SMX-SecondMap-Bridge-DE) · [SMX-API (für Mods)](SMX-API-DE) · [Chat-API (für Mods)](SMX-Chat-API-DE) · [Glossar](Glossary-DE)
 - **Planung / Stabsarbeit** → [SIDC – C2 – Command & Control](SIDC-C2-Command-Control-DE)
 - **Server-Admins** → [Server- & Admin-Handbuch](Server-Admin-Guide-DE)
 - **Client-Einstellungen** → [Client-Einstellungen](Client-Settings-Guide-DE)

@@ -76,7 +76,7 @@ Startup defaults live in the mod PBO (`Configs/SIDC_ServerDefaultSettings.conf`,
 
 | Key (`Settings.json`) | Default | Effect |
 |-----------------------|---------|--------|
-| `settingsVersion` | `9` (conf) / self‑healing | Schema version; missing new keys are auto‑filled with the mod default and the file rewritten. |
+| `settingsVersion` | `12` (conf) / self‑healing | Schema version; missing new keys are auto‑filled with the mod default and the file rewritten. |
 | `maxMarkersPerPlayer` | `50` | Max simultaneously placed SIDC markers per player. `0` = unlimited. |
 | `maxDrawingPointsPerPlayer` | `10000` | Separate limit for line‑drawing points (each point in a segment / chain); does **not** count against `maxMarkersPerPlayer`. `0` = unlimited. |
 | `allowAllPhysicalChannel` | `1` (conf) / `false` (fallback) | Lets players set physical channel to "All" and see markers from every physical channel. Replicated to clients. |
@@ -84,6 +84,9 @@ Startup defaults live in the mod PBO (`Configs/SIDC_ServerDefaultSettings.conf`,
 | `isPublicLoadSaveAllow` | `0` / `false` | If on: **every** player may use the Save/Load menu (`Ctrl+S`/`Ctrl+L`). |
 | `isAdminZeusLoadSaveAllow` | `1` / `true` | Only relevant while the above is off: server host / declared admin / current Zeus/GM may save/load; everyone else cannot. Off + off = feature fully disabled. |
 | `serverExportMarkers` | `0` / `false` | Server periodically writes `SIDC_PlacedMarkers.json` (independent of the client export toggle). |
+| `allowVanillaMarkers` | `1` | Vanilla marker menus allowed; off = blocked for everyone. Replicated to clients. |
+| `zeusSeeFactionMarkers` | `1` | Zeus (editor open) sees all markers + drawings of their **own faction** on the Zeus map, regardless of channel / physical channel / group. Replicated. |
+| `zeusSeeAllMarkers` | `0` | Zeus sees markers + drawings of **all factions** on the Zeus map. Overrides the above. Single Zeus via [SIDC API](SIDC-API#9-zeus-map-view). Replicated. |
 | `serverMarkerSyncIntervalMs` | `1000` | Interval (ms) between server marker‑export writes. |
 
 Client‑only values in `SIDC_ServerDefaultValues.conf` (**not** enforced server‑side, no replication — pure client behaviour):
@@ -97,6 +100,8 @@ Client‑only values in `SIDC_ServerDefaultValues.conf` (**not** enforced server
 ## 5. Channel system
 
 The channel model (Side, Group, Command, Air, Artillery, Infantry, BFT + physical Map/ATAK/All) and the cross‑channel visibility‑percentage rules are documented on the dedicated [Channel System](SIDC-Framework-Channels) page.
+
+Other mods (Zeus modules, game modes, mission scripts, bridges) place, change, delete and query markers through the public script interface `SIDC_API`, see [SIDC API](SIDC-API).
 
 ## 6. Quick‑Marker config
 
@@ -117,7 +122,7 @@ Marker definitions themselves: `Configs/AllMarkers/AllMarkers.conf` + `Configs/A
 
 ## 7. Architecture (short)
 
-- `Scripts/Game/SIDC/Core/` — `SIDC_Service` (digit helpers), `SIDC_Symbol`, `SIDC_JsonUtil`, `SIDC_EPlayerRole`.
+- `Scripts/Game/SIDC/Core/` — `SIDC_Service` (digit helpers), `SIDC_Symbol`, `SIDC_JsonUtil`, `ESIDC_PlayerRole`.
 - `Scripts/Game/SIDC/FrameworkMod/` — controllers & menus: marker menu, change channel, drawing, inspect, load/save, undo, clipboard; `SIDC_MarkerAuthorityComponent` (server authority: enforces `maxMarkersPerPlayer`, load/save gating, replicates the physical‑channel & load/save flags), `SIDC_PlayerIdentityComponent`, `SIDC_PlayerControllerBridge`.
 - `Scripts/Game/SIDC/Marker/` — `SIDC_MarkerFactory`, `SIDC_MarkerRequestProcessor`, `SIDC_MarkerExporter`, favorites store, `SIDC_SavedMarkerFile`.
 - `Scripts/Game/SIDC/Map/` — menus (dimension/direction selection, favorites, last‑marker list, preview), rendering (`SIDC_PhaseLineRenderer`, `SIDC_MarkerVisibilityRegistry`), session objects (line drawing / phase‑line / marker‑build / undo‑redo).

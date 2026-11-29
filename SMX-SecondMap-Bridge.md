@@ -36,7 +36,8 @@ Load **either the Beta or the Production pair, never both.** The Beta pair needs
 `SIDC-SecondMap-SMX-Bridge` → `Configs/SMX_SIDC_TrackerMarkers.conf`: one entry per faction and tracker kind (`DEVICE`, `SMT`, `UTD`).
 
 - `m_FactionConfig`: drag and drop e.g. `SMX_Faction_FIA.conf` — the first faction key in it (e.g. `FIA`) is the tracker's key. Or `m_sFactionKey` as plain text. Both empty = default for all factions.
-- `m_sSidc`: 30-digit SIDC number from the SIDC AllMarkers list. The affiliation digit (4th) is overwritten automatically.
+- `m_sSidc`: 30-digit SIDC number from the SIDC AllMarkers list. For devices / SMT / UTD the affiliation digit (4th) is **not** changed: write it into the number (1 Unknown, 3 Friend, 4 Neutral, 6 Hostile). Only vehicles / AI get it set from the faction.
+- **Per tracker item:** `SMX_ItemDeviceComponent` has the field `m_sTrackerSidc` (category "STX - BFT Marker"). A 30-digit SIDC set there is used for exactly this tracker (e.g. per SMT prefab and faction) and wins over the config entries **and** over `SMX_SIDC_PlayerIconComponent`. Empty = config default. Without a faction config (SMT prefabs have none) the config entries per faction do not match and the symbol falls back to the default with affiliation Unknown, so set the field on SMT prefabs.
 - Write the number on **one line** (`m_sSidc "100327000011010100000000000000"`).
 
 ## 4. For mod makers: replace the map
@@ -73,7 +74,7 @@ Hooks in `SMX_MainComponentX` (override and call `super`): `OnTabletPoweredOn()`
 
 ### Zeus
 
-- **Sees everything:** a player with the full Zeus editor sees all BFT markers (no tablet / faction / subchannel check), also on the vanilla map. Server option `bftShowZeus` in `SMX_ConfigV3.Json` (default `true`).
+- **Sees the own faction (or everything):** a player with the full Zeus editor sees the BFT markers of their own faction (no tablet / subchannel check), also on the vanilla map. Server option `bftShowZeus` in `SMX_ConfigV4.Json` (default `true`). With `bftShowAllZeus` (default `false`) or the per-Zeus API `SMX_API.SetZeusShowAllBFT(playerId, true)` the Zeus sees all markers of every faction. Details: [Server & Admin Guide → Zeus BFT API](Server-Admin-Guide#zeus-bft-api).
 - **Zeus map:** the editor map has neither `SCR_MapMarkersUI` nor a `MapFrame`, so vanilla marker widgets are not drawn there. `SMX_ZeusTrackerRenderer` (SkyMap-X) draws the trackers itself (SMX icon + text); with the bridge, `SMX_SIDC_ZeusTrackerView` draws SIDC symbols instead. The framework's `SIDC_MarkerRenderer.FindMapFrame` got a fallback (parent of the map widget) so normal SIDC markers show on the Zeus map as well.
 - **Edit BFT:** right-click action `SMX_ContextAction_EditBft` (based on `SCR_SelectedEntitiesContextAction`) on an entity with the component opens a dialog (`SMX_UI_Zeus_Edit-BFT.layout`: `eb_info`, `eb_sidc`, `cb_status`, `btn_apply`, `btn_cancel`). The server checks the sender has an open full editor. The action must be added to the editor's context action list (override of the vanilla config).
 - **Status (Zeus only):** fully capable / damaged / destroyed. Auto from damage (AI: unconscious or dead = destroyed, health < 99 % = damaged; vehicle: destroyed state) or fixed in the dialog / component. Shown as the SIDC status digit (index 6: 2 / 3 / 4), only on the Zeus client; never in the export (`Build(tracker, false)`). The state is replicated to all clients but only displayed for the Zeus. Dead AI / destroyed vehicles stay as "destroyed" and are removed after `m_iRemoveDestroyedSec` (default 300 s, -1 = never).
