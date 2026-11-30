@@ -32,6 +32,7 @@ Sidebar **Bibliotheken → ORBAT-Bibliothek** (nur Missionsbau).
 | Einheiten | *＋ Wurzel-Einheit*, *Unter-Einheit*, *Einheit klonen (mit Untereinheiten)*, *Einheit bearbeiten*, löschen (mit Unter-Einheiten) |
 | Baum | Organigramm von oben nach unten; *Eine Ebene auf-/zuklappen* oder die ganze Untergliederung; Drag & Drop zum Umhängen |
 | Symbol | *Symbol wählen …* (Marker-Baukasten) oder *SIDC-Code …* |
+| Export / Import | **Export** speichert das ORBAT samt Baum als JSON-Datei (jeder, der es sehen darf; ohne Freigaben und Datenbank-IDs). **ORBAT importieren** legt aus so einer Datei ein *neues* ORBAT an (Missionsbau; bis zu 5000 Einheiten; Dateien aus einer neueren Version werden abgelehnt) — z. B. um Kräfte auf einen anderen Server zu übernehmen |
 | Freigaben | *ORBAT-Freigaben*: Nutzer/Gruppen mit *Lesen* oder *Bearbeiten*; Häkchen *setzen* / *verschieben* für die Karten-Verknüpfung |
 
 Die Zugehörigkeit setzt die Identitätsstelle **aller** Einheiten-SIDCs und verknüpften Marker. ORBAT löschen: Ersteller oder Admin.

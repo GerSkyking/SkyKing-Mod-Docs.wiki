@@ -46,6 +46,8 @@ Seit Version 1.1 dazugekommen:
 | `←` / `→` | Phase zurück / vor |
 | `Y` | Phasen-Notizen |
 | `N` | Karte nach Norden |
+| `I` | Info-Fenster zum Marker unter der Maus (Zeiger vorher auf den Marker halten) |
+| `M` | Marker verschieben — nochmaliges Drücken schaltet den Modus aus |
 | `Strg+F` oder `/` | im Plan suchen |
 | `Esc` | abbrechen / Fenster schließen |
 
@@ -143,7 +145,7 @@ Die Parameter (Linienabstand, Fett-Intervall, min. Prominenz, min. Abstand, Such
 
 ## 8. ViewCube & Navigation
 
-ViewCube unten rechts: *Draufsicht* / N / S / O / W / Ecken, Ziehen = drehen/neigen, Home = Standardansicht (Norden, von oben). Kamera-Grenzen halten die Ansicht auf der Karte.
+ViewCube unten rechts: *Draufsicht* / N / S / O / W / Ecken, Ziehen = drehen/neigen, Home = Standardansicht (Norden, von oben). *Draufsicht* richtet die Karte zusätzlich nach Norden aus. Kamera-Grenzen halten die Ansicht auf der Karte. Fenster, Dialoge und verschiebbare Panels, die höher als der Bildschirm sind, scrollen nur, wenn sie wirklich abgeschnitten sind.
 
 ## 9. Im Plan suchen
 

@@ -108,6 +108,7 @@ Full spec: `D:\Mods\ATAKmaps\Doku\SIDC-Data-Interface.md`. Folder `$profile:SIDC
 | `SIDC_PlayerData.json` | mod → tool | mod, **client‑side only** (`SIDC_FrameworkBase.TickPlayerData()`) | every tick (`playerSyncIntervalMs`, default 50 ms); empty on a dedicated server |
 | `SIDC_ChannelSettings.json` | mod → tool | mod, on every `SIDC_PlayerProfile.Save()` | channel / override change |
 | `SIDC_AllMarkersCatalog.json` | mod → tool | mod, once per GameMode start | never at runtime |
+| `SIDC_Translations.json` | mod → tool | mod, once per GameMode start | never at runtime; language keys → text in the **writing player's active language** (+ faction names) |
 | `Request/*.json` | tool → mod | this tool | on demand; the mod deletes the file after reading — no return channel |
 
 Key facts:
@@ -121,5 +122,5 @@ Key facts:
 ## 7. Related
 
 - [SIDC-Framework](SIDC-Framework) — the mod that produces the data.
-- Mod‑side exporters: `SIDC_MarkerExporter.c`, `SIDC_MarkerRequestProcessor.c`, `SIDC_PlayerDataExporter.c`, `SIDC_ChannelSettingsExporter.c`.
+- Mod‑side exporters: `SIDC_MarkerExporter.c`, `SIDC_MarkerRequestProcessor.c`, `SIDC_PlayerDataExporter.c`, `SIDC_ChannelSettingsExporter.c`, `SIDC_TranslationExporter.c`.
 - TypeScript field mirror: `web/src/sidc-marker/types.ts`.

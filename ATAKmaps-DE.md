@@ -108,6 +108,7 @@ Vollständige Spezifikation: `D:\Mods\ATAKmaps\Doku\SIDC-Data-Interface.md`. Ord
 | `SIDC_PlayerData.json` | Mod → Tool | Mod, **nur clientseitig** (`SIDC_FrameworkBase.TickPlayerData()`) | jeden Tick (`playerSyncIntervalMs`, Default 50 ms); auf dediziertem Server leer |
 | `SIDC_ChannelSettings.json` | Mod → Tool | Mod, bei jedem `SIDC_PlayerProfile.Save()` | Kanal-/Override-Änderung |
 | `SIDC_AllMarkersCatalog.json` | Mod → Tool | Mod, einmalig pro GameMode-Start | nie zur Laufzeit |
+| `SIDC_Translations.json` | Mod → Tool | Mod, einmalig pro GameMode-Start | nie zur Laufzeit; Language-Keys → Text in der **aktiven Sprache des schreibenden Spielers** (+ Fraktionsnamen) |
 | `Request/*.json` | Tool → Mod | dieses Tool | on-demand; der Mod löscht die Datei nach dem Lesen — kein Rückkanal |
 
 Wichtige Fakten:

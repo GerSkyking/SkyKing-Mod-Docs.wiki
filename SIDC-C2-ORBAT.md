@@ -32,6 +32,7 @@ Sidebar **Libraries → ORBAT library** (mission builders only).
 | Units | *＋ Root unit*, *Sub‑unit*, *Clone unit (with sub‑units)*, *Edit unit*, delete (with sub‑units) |
 | Tree | org chart top‑down; *Expand/collapse one level* or the whole sub‑tree; drag & drop to re‑attach |
 | Symbol | *Choose symbol …* (marker builder) or *SIDC code …* |
+| Export / import | **Export** saves the ORBAT with its tree as a JSON file (anyone who can view it; no shares or database IDs). **Import ORBAT** creates a *new* ORBAT from such a file (mission builders; up to 5000 units; file from a newer version is rejected) — e.g. to move forces to another server |
 | Sharing | *ORBAT sharing*: users/groups with *Read* or *Edit*; checkboxes *place* / *move* for the map link |
 
 The affiliation sets the identity digit of **all** unit SIDCs and linked markers. Deleting an ORBAT: creator or admin.

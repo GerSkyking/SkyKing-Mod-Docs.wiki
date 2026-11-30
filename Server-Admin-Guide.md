@@ -177,6 +177,16 @@ Not in `Settings.json`. Edit `Configs/SIDC_ChannelConfig.conf` in the mod and re
 
 `serverExportMarkers` = `true` makes the server write `SIDC_PlacedMarkers.json` into `$profile:SIDC_Framework/LocalMapData/` for the [ATAKmaps](ATAKmaps) web map. Note: the export is **unfiltered** (all factions / channels / authors) — there is no server‑side faction filter in the mod, so faction‑specific web maps must filter on `ownerFaction` in the tool.
 
+## Built-in limits & safeguards (Beta branch `review-fixes-2026-11`)
+
+> **Not compiled or tested in game yet** — on `main` / the released versions these limits may not exist. They are no anti‑cheat, only limits on rate, length, value range and count.
+
+| Mod | Limit / behaviour |
+|-----|-------------------|
+| SIDC‑Framework | Per player: create / move / delete **60 per second**, burst 300 (excess is queued, not dropped); full re‑sync at most **once per 5 s**. On join the markers are sent in staggered chunks (4 per 50 ms), no repeated requests (8 s timeout). Text is truncated, scale / width / rotation are clamped. Chain delete only removes points the player could delete individually. Editing at the marker limit now replaces the marker atomically (no more lost marker). |
+| SIDC‑SecondMap | Session name max. **64 characters**, max. **4 sessions per player**, NaN / range clamp, **80 ms** rate limit. View state goes only to the participants of a session. Only the owner can take over a persistent session without a controller. |
+| SkyMap‑X | Device registry: max. **4 KB** per entry, **4 devices per player**, 6 registrations per 10 s; devices unregister properly on the server. Camera sync goes only to viewers (exception: `SMX_CCTV`). Chat to a switched‑off tablet is held back and delivered at the next login. Marker names / chat IDs are length‑limited, BFT RPCs throttled. |
+
 ## Throw Back Grenade
 
 **No dedicated config file.** `Configs/Editor/TBG_DebugMode.conf` (`TBG_DebugConfig`) only gates debug logging. Behaviour is tuned via script constants (retry counts / delays, landing‑delta timing) — see [Throw Back Grenade §4](Throw-Back-Grenade). Server‑side requirements:

@@ -43,11 +43,11 @@ from `.env` (idempotently created on every start; placeholder passwords are reje
 Update an existing deployment (migrations run on start):
 
 ```bash
-# set SIDC_IMAGE_TAG in .env to the new version, e.g. 1.5.0
+# set SIDC_IMAGE_TAG in .env to the new version, e.g. 1.5.1
 docker compose pull && docker compose up -d
 ```
 
-`SIDC_IMAGE_TAG` can be a fixed version (`1.5.0`, recommended), a series (`1.5` = patch releases only) or `latest`. Check the backup before updating. Rollback: set the old tag and repeat the command.
+`SIDC_IMAGE_TAG` can be a fixed version (`1.5.1`, recommended), a series (`1.5` = patch releases only) or `latest`. Check the backup before updating. Rollback: set the old tag and repeat the command.
 
 Reset the password of a local account (account, data and rights stay; sessions and API tokens are revoked):
 
@@ -59,7 +59,7 @@ docker compose exec backend python -m app.cli reset-password admin
 
 | Var | Meaning |
 |-----|---------|
-| `SIDC_IMAGE_TAG` | version of the backend image (`1.5.0`, `1.5` or `latest`) |
+| `SIDC_IMAGE_TAG` | version of the backend image (`1.5.1`, `1.5` or `latest`) |
 | `HTTP_PORT` | container port (default `8080`) |
 | `FORWARDED_ALLOW_IPS` | IP(s) of the proxy that `X-Forwarded-*` is trusted from |
 | `COOKIE_SECURE` | `auto` / `true` / `false` — Secure flag of the session cookie (production behind TLS: `true`) |
@@ -84,7 +84,7 @@ docker compose exec backend python -m app.cli reset-password admin
 | `OIDC_GROUPS_CLAIM` / `OIDC_SCOPES` | name of the groups claim (default `groups`) / requested scopes (default `openid email profile`) |
 | `OIDC_PROVIDER_NAME` | name of the sign-in service on the login button (max. 40 characters) |
 | `LOCAL_LOGIN` | `all` (default) or `bootstrap-admin`: only the bootstrap admin can sign in locally as an emergency access, form at `/?local=1` |
-| `SESSION_TTL_HOURS` | session lifetime in hours; `0` = 7 days |
+| `SESSION_TTL_HOURS` | session lifetime in hours; `0` = 7 days. The session is **sliding** (since 1.5.1): it expires only after this time *without activity*, active users stay signed in. Shorter = withdrawn rights take effect sooner (they are synced at login) |
 
 ### Large map uploads (multi‑GB packages)
 

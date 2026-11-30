@@ -65,7 +65,7 @@ Die Gruppen setzt der Admin (Häkchen **Missionsbau** / **Zeus** an Nutzer oder 
 | [Admin & Installation](SIDC-C2-Admin-Install-DE) | Docker-Deploy, `.env`, Kartenpakete, Katalogdateien, Kartenserver / API-Tokens, Admin-Bereich, Architektur |
 | [API-Zugänge](SIDC-C2-API-DE) | Client-API & Tokens, REST/WebSocket, öffentliche Links, Brücke, Sicherheit |
 
-**Stand: Version 1.5.0.** Neu seit 1.1: Rechtemodell mit Techniker und *Karten verwalten* (Admin ist reine Verwaltung), Rechte und Zugang aus OIDC-Gruppen, Installation über fertige Images mit Versions-Tag, Füllmuster und Zwischenpunkte, gespeicherte Messlinien, Marker drehen, Bereiche um Marker, Phase kopieren. Details auf den Seiten oben.
+**Stand: Version 1.5.1.** Neu in 1.5.1: gleitende Sitzung (läuft erst nach Inaktivität ab), ORBAT-Export/-Import als JSON, Taste `I` = Info-Fenster zum Marker unter der Maus, zu hohe Fenster scrollen nur, wenn sie abgeschnitten sind. Neu seit 1.1: Rechtemodell mit Techniker und *Karten verwalten* (Admin ist reine Verwaltung), Rechte und Zugang aus OIDC-Gruppen, Installation über fertige Images mit Versions-Tag, Füllmuster und Zwischenpunkte, gespeicherte Messlinien, Marker drehen, Bereiche um Marker, Phase kopieren. Details auf den Seiten oben.
 
 ## 5. Verwandtes
 

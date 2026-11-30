@@ -43,11 +43,11 @@ Dann im Reverse Proxy einen Proxy-Host auf `http://<docker-host>:8080` anlegen u
 Bestehendes Deployment aktualisieren (Migrationen laufen beim Start):
 
 ```bash
-# in der .env SIDC_IMAGE_TAG auf die neue Version setzen, z. B. 1.5.0
+# in der .env SIDC_IMAGE_TAG auf die neue Version setzen, z. B. 1.5.1
 docker compose pull && docker compose up -d
 ```
 
-`SIDC_IMAGE_TAG` kann eine feste Version (`1.5.0`, empfohlen), eine Reihe (`1.5` = nur Patch-Releases) oder `latest` sein. Vor dem Update das Backup prüfen. Rollback: alten Tag setzen und den Befehl wiederholen.
+`SIDC_IMAGE_TAG` kann eine feste Version (`1.5.1`, empfohlen), eine Reihe (`1.5` = nur Patch-Releases) oder `latest` sein. Vor dem Update das Backup prüfen. Rollback: alten Tag setzen und den Befehl wiederholen.
 
 Passwort eines lokalen Kontos zurücksetzen (Konto, Daten und Rechte bleiben; Sitzungen und API-Tokens werden widerrufen):
 
@@ -59,7 +59,7 @@ docker compose exec backend python -m app.cli reset-password admin
 
 | Variable | Bedeutung |
 |----------|-----------|
-| `SIDC_IMAGE_TAG` | Version des Backend-Images (`1.5.0`, `1.5` oder `latest`) |
+| `SIDC_IMAGE_TAG` | Version des Backend-Images (`1.5.1`, `1.5` oder `latest`) |
 | `HTTP_PORT` | Container-Port (Default `8080`) |
 | `FORWARDED_ALLOW_IPS` | IP(s) des Proxys, dem `X-Forwarded-*` geglaubt wird |
 | `COOKIE_SECURE` | `auto` / `true` / `false` — Secure-Flag des Session-Cookies (Produktion hinter TLS: `true`) |
@@ -84,7 +84,7 @@ docker compose exec backend python -m app.cli reset-password admin
 | `OIDC_GROUPS_CLAIM` / `OIDC_SCOPES` | Name des Gruppen-Claims (Default `groups`) / angeforderte Scopes (Default `openid email profile`) |
 | `OIDC_PROVIDER_NAME` | Name des Anmeldedienstes auf dem Anmeldeknopf (max. 40 Zeichen) |
 | `LOCAL_LOGIN` | `all` (Default) oder `bootstrap-admin`: lokal nur noch der Start-Admin als Notfallzugang, Formular unter `/?local=1` |
-| `SESSION_TTL_HOURS` | Sitzungsdauer in Stunden; `0` = 7 Tage |
+| `SESSION_TTL_HOURS` | Sitzungsdauer in Stunden; `0` = 7 Tage. Die Sitzung ist seit 1.5.1 **gleitend**: Sie läuft erst nach dieser Zeit *ohne Aktivität* ab, aktive Nutzer bleiben angemeldet. Kürzer = entzogene Rechte wirken früher (Abgleich beim Login) |
 
 ### Große Karten-Uploads (Pakete mit mehreren GB)
 

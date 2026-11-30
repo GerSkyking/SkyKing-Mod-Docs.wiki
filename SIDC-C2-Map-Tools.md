@@ -46,6 +46,8 @@ Added since version 1.1:
 | `←` / `→` | previous / next phase |
 | `Y` | phase notes |
 | `N` | map to north |
+| `I` | info window for the marker under the mouse (hover a marker first) |
+| `M` | move marker — pressing it again switches the mode off |
 | `Ctrl+F` or `/` | search the plan |
 | `Esc` | cancel / close window |
 
@@ -143,7 +145,7 @@ The parameters (contour interval, bold interval, min. prominence, min. distance,
 
 ## 8. ViewCube & navigation
 
-ViewCube bottom right: *Top view* / N / S / E / W / corners, drag = rotate/tilt, home = default view (north, top‑down). Map boundaries keep the camera on the map.
+ViewCube bottom right: *Top view* / N / S / E / W / corners, drag = rotate/tilt, home = default view (north, top‑down). *Top view* also aligns the map to north. Map boundaries keep the camera on the map. Windows, dialogs and movable panels that are taller than the screen scroll only when they are actually cut off.
 
 ## 9. Search the plan
 

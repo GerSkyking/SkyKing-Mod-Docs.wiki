@@ -177,6 +177,16 @@ Nicht in `Settings.json`. `Configs/SIDC_ChannelConfig.conf` im Mod bearbeiten un
 
 `serverExportMarkers` = `true` lässt den Server `SIDC_PlacedMarkers.json` nach `$profile:SIDC_Framework/LocalMapData/` schreiben — für die [ATAKmaps](ATAKmaps-DE)-Web-Karte. Hinweis: Der Export ist **ungefiltert** (alle Fraktionen / Kanäle / Ersteller) — es gibt keinen serverseitigen Fraktionsfilter im Mod, fraktionsspezifische Web-Karten müssen also im Tool auf `ownerFaction` filtern.
 
+## Eingebaute Limits & Schutz (Beta-Branch `review-fixes-2026-11`)
+
+> **Noch nicht kompiliert oder im Spiel getestet** — auf `main` bzw. in den veröffentlichten Versionen gibt es diese Limits eventuell noch nicht. Es ist kein Anti-Cheat, nur Begrenzung von Rate, Länge, Wertebereich und Anzahl.
+
+| Mod | Limit / Verhalten |
+|-----|-------------------|
+| SIDC‑Framework | Pro Spieler: Erstellen / Verschieben / Löschen **60 pro Sekunde**, Burst 300 (Überschuss wird zurückgestellt, nicht verworfen); Voll-Sync höchstens **alle 5 s**. Beim Join kommen die Marker gestaffelt (4 pro 50 ms), keine Mehrfachanfragen (8 s Timeout). Text wird gekürzt, Skalierung / Breite / Rotation begrenzt. Ketten-Löschen entfernt nur Punkte, die der Spieler einzeln löschen dürfte. Bearbeiten am Marker-Limit ersetzt den Marker jetzt atomar (kein Markerverlust mehr). |
+| SIDC‑SecondMap | Sitzungsname max. **64 Zeichen**, max. **4 Sitzungen pro Spieler**, NaN-/Bereichsbegrenzung, **80 ms** Rate-Limit. Der Ansichtsstatus geht nur an die Teilnehmer einer Sitzung. Eine persistente Sitzung ohne Controller kann nur der Owner wieder übernehmen. |
+| SkyMap‑X | Geräte-Registry: max. **4 KB** pro Eintrag, **4 Geräte pro Spieler**, 6 Anmeldungen pro 10 s; Geräte melden sich am Server sauber ab. Kamera-Sync geht nur an Zuschauer (Ausnahme: `SMX_CCTV`). Chat an ein ausgeschaltetes Tablet wird zurückgehalten und beim nächsten Anmelden zugestellt. Marker-Namen / Chat-IDs sind längenbegrenzt, BFT-RPCs gedrosselt. |
+
 ## Throw Back Grenade
 
 **Keine eigene Config-Datei.** `Configs/Editor/TBG_DebugMode.conf` (`TBG_DebugConfig`) steuert nur das Debug-Logging. Das Verhalten wird über Script-Konstanten eingestellt (Retry-Anzahl/-Verzögerungen, Landungs-Delta-Timing) — siehe [Throw Back Grenade §4](Throw-Back-Grenade-DE). Serverseitige Voraussetzungen:
